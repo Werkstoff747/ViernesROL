@@ -293,7 +293,7 @@
         }
 
         /* =========================================================
-            ESTILOS STORIES (SPOTIFY / YOUTUBE WRAPPED)
+            ESTILOS STORIES (RECAP DE PARTIDAS)
             ========================================================= */
         .modal-overlay {
             position: fixed;
@@ -454,7 +454,7 @@
 
         .story-top-summary-row {
             display: grid;
-            grid-template-columns: 1.25fr 1fr;
+            grid-template-columns: 1.15fr 1fr;
             gap: 8px;
             width: 100%;
         }
@@ -488,6 +488,12 @@
 
         .story-kpi-value.gold {
             color: #D9A74A;
+        }
+
+        .story-kpi-sub {
+            font-size: 0.6rem;
+            color: #94A3B8;
+            line-height: 1.15;
         }
 
         .story-split-box {
@@ -891,7 +897,8 @@
             const aventuraUpper = aventuraOriginal.toUpperCase();
             const sistemaUpper = sistema.toUpperCase();
 
-            // Detectar filas de "NO HAY ROL" (no computan como partidas ni como ausencias individuales)
+            // Detectar filas de "NO HAY ROL": computan para todos como jornada sin rol,
+            // pero no suman ausencias individuales ni partidas jugadas/dirigidas.
             if (fechaStr) {
                 const partes = fechaStr.split('/');
                 if (partes.length === 3 && partes[2] === selectedYear) {
@@ -946,7 +953,7 @@
 
         diasSinRolGlobal = diasSinRolCount;
 
-        // Calcular estadísticas individuales por miembro
+        // Calcular estadísticas individuales por miembro (solo sobre días con partida)
         memberStatsByYear = {};
         const miembrosOrdenados = Array.from(miembrosSet).sort((a, b) => a.localeCompare(b, 'es'));
 
@@ -955,6 +962,7 @@
                 totalSesiones: 0,
                 comoJugador: 0,
                 comoDj: 0,
+                ausenciasIndividuales: 0,
                 sistemasJugados: {},
                 sistemasDirigidos: {}
             };
@@ -965,7 +973,10 @@
                 const personaLower = persona.toLowerCase();
                 const estaAusente = sesion.ausentes.some(a => a.toLowerCase() === personaLower);
 
-                if (estaAusente) return;
+                if (estaAusente) {
+                    memberStatsByYear[persona].ausenciasIndividuales++;
+                    return;
+                }
 
                 if (sesion.dj && sesion.dj.toLowerCase() === personaLower) {
                     memberStatsByYear[persona].comoDj++;
@@ -1142,8 +1153,6 @@
         `;
     }
 
-    // Formatea un array ordenado de [sistema, veces] aplicando la regla:
-    // hasta 5 líneas si hay <= 5 sistemas; si hay > 5, muestra 4 líneas + "Y X sistemas más" en la 5.ª
     function formatearBloqueSistemasCincoLineas(entries, textoVacio) {
         if (!entries || entries.length === 0) {
             return `<li class="story-mini-item"><span style="color: #94A3B8;">${textoVacio}</span></li>`;
@@ -1195,6 +1204,7 @@
         const stats = memberStatsByYear[selectedMember];
         const topJugados = Object.entries(stats.sistemasJugados).sort((a, b) => b[1] - a[1]);
         const topDirigidos = Object.entries(stats.sistemasDirigidos).sort((a, b) => b[1] - a[1]);
+        const viernesSinJugarTotal = diasSinRolGlobal + stats.ausenciasIndividuales;
 
         storySlidesData = [
             {
@@ -1202,7 +1212,9 @@
                 member: selectedMember,
                 year: selectedYear,
                 totalSesiones: stats.totalSesiones,
+                viernesSinJugar: viernesSinJugarTotal,
                 diasSinRol: diasSinRolGlobal,
+                ausenciasIndividuales: stats.ausenciasIndividuales,
                 comoJugador: stats.comoJugador,
                 comoDj: stats.comoDj,
                 topJugados: topJugados,
@@ -1210,7 +1222,6 @@
             }
         ];
 
-        // Tarjeta única personal: solo botón de descargar imagen
         navContainer.innerHTML = `
             <button class="modal-btn primary" onclick="descargarStoryImagen()"><i class="fa-solid fa-download"></i> Descargar Story</button>
         `;
@@ -1261,15 +1272,17 @@
                 <div class="story-center-body" style="gap: 10px;">
                     <span class="story-member-badge"><i class="fa-solid fa-user"></i> ${slide.member} &bull; ${slide.year}</span>
 
-                    <!-- Resumen: Total viernes de rol + Viernes sin rol -->
+                    <!-- Resumen: Viernes de Rol + Viernes sin jugar (sin rol + ausencias) -->
                     <div class="story-top-summary-row">
                         <div class="story-kpi-box">
                             <span class="story-kpi-label"><i class="fa-solid fa-dice-d20" style="color: #E63946;"></i> Viernes de Rol</span>
                             <span class="story-kpi-value">${slide.totalSesiones}</span>
+                            <span class="story-kpi-sub">Jugados + dirigidos</span>
                         </div>
                         <div class="story-kpi-box">
-                            <span class="story-kpi-label"><i class="fa-solid fa-mug-hot" style="color: #D9A74A;"></i> Viernes sin rol</span>
-                            <span class="story-kpi-value gold">${slide.diasSinRol}</span>
+                            <span class="story-kpi-label"><i class="fa-solid fa-calendar-xmark" style="color: #D9A74A;"></i> Sin jugar</span>
+                            <span class="story-kpi-value gold">${slide.viernesSinJugar}</span>
+                            <span class="story-kpi-sub">${slide.diasSinRol} sin rol + ${slide.ausenciasIndividuales} aus.</span>
                         </div>
                     </div>
 
