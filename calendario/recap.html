@@ -491,7 +491,7 @@
         }
 
         .story-kpi-sub {
-            font-size: 0.6rem;
+            font-size: 0.62rem;
             color: #94A3B8;
             line-height: 1.15;
         }
@@ -869,6 +869,16 @@
         }
     }
 
+    function normalizarNombre(texto) {
+        return (texto || '')
+            .toString()
+            .normalize('NFD')
+            .replace(/[\u0300-\u036f]/g, '')
+            .toLowerCase()
+            .replace(/\s+/g, ' ')
+            .trim();
+    }
+
     function actualizarRecap() {
         const selectedYear = document.getElementById('yearSelect').value;
         const statsContainer = document.getElementById('statsGrid');
@@ -880,7 +890,7 @@
         const systemCounts = {};
         const monthCounts = {};
 
-        const miembrosSet = new Set();
+        const miembrosMap = new Map(); // norm -> display name
         const sesionesValidasAnio = [];
 
         globalDataRows.forEach(row => {
@@ -925,7 +935,10 @@
                     const djLimpio = (dj && !dj.toUpperCase().includes('DIRECTOR')) ? dj : '';
                     if (djLimpio) {
                         djCounts[djLimpio] = (djCounts[djLimpio] || 0) + 1;
-                        miembrosSet.add(djLimpio);
+                        const djNorm = normalizarNombre(djLimpio);
+                        if (!miembrosMap.has(djNorm)) {
+                            miembrosMap.set(djNorm, djLimpio);
+                        }
                     }
 
                     const sistemaLimpio = (sistema && sistema.toUpperCase() !== 'SISTEMA') ? sistema : 'Otro';
@@ -935,8 +948,16 @@
 
                     let listaAusentes = [];
                     if (ausencias && ausencias !== '-' && ausencias !== '0') {
-                        listaAusentes = ausencias.split(',').map(a => a.trim()).filter(a => a.length > 0 && a !== '-');
-                        listaAusentes.forEach(nombre => miembrosSet.add(nombre));
+                        listaAusentes = ausencias
+                            .split(/[,;/]+/)
+                            .map(a => a.trim())
+                            .filter(a => a.length > 0 && a !== '-');
+                        listaAusentes.forEach(nombre => {
+                            const nomNorm = normalizarNombre(nombre);
+                            if (nomNorm && !miembrosMap.has(nomNorm)) {
+                                miembrosMap.set(nomNorm, nombre);
+                            }
+                        });
                     }
 
                     sesionesValidasAnio.push({
@@ -955,7 +976,7 @@
 
         // Calcular estadísticas individuales por miembro (solo sobre días con partida)
         memberStatsByYear = {};
-        const miembrosOrdenados = Array.from(miembrosSet).sort((a, b) => a.localeCompare(b, 'es'));
+        const miembrosOrdenados = Array.from(miembrosMap.values()).sort((a, b) => a.localeCompare(b, 'es'));
 
         miembrosOrdenados.forEach(persona => {
             memberStatsByYear[persona] = {
@@ -970,15 +991,15 @@
 
         sesionesValidasAnio.forEach(sesion => {
             miembrosOrdenados.forEach(persona => {
-                const personaLower = persona.toLowerCase();
-                const estaAusente = sesion.ausentes.some(a => a.toLowerCase() === personaLower);
+                const personaNorm = normalizarNombre(persona);
+                const estaAusente = sesion.ausentes.some(a => normalizarNombre(a) === personaNorm);
 
                 if (estaAusente) {
                     memberStatsByYear[persona].ausenciasIndividuales++;
                     return;
                 }
 
-                if (sesion.dj && sesion.dj.toLowerCase() === personaLower) {
+                if (sesion.dj && normalizarNombre(sesion.dj) === personaNorm) {
                     memberStatsByYear[persona].comoDj++;
                     memberStatsByYear[persona].totalSesiones++;
                     memberStatsByYear[persona].sistemasDirigidos[sesion.sistema] = (memberStatsByYear[persona].sistemasDirigidos[sesion.sistema] || 0) + 1;
