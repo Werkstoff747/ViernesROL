@@ -293,7 +293,7 @@
         }
 
         /* =========================================================
-            ESTILOS STORIES (RECAP DE PARTIDAS)
+            ESTILOS STORIES / REEL MÓVIL (9:16)
             ========================================================= */
         .modal-overlay {
             position: fixed;
@@ -301,18 +301,27 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background-color: rgba(0, 0, 0, 0.9);
+            background-color: rgba(0, 0, 0, 0.92);
             backdrop-filter: blur(10px);
             display: none;
             justify-content: center;
             align-items: center;
             z-index: 10000;
-            padding: 15px;
+            padding: 12px;
             overflow-y: auto;
         }
 
         .modal-overlay.active {
             display: flex;
+        }
+
+        .story-modal-stack {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            max-width: 420px;
+            margin: auto;
         }
 
         .story-member-bar {
@@ -324,7 +333,7 @@
             border: 1px solid var(--accent-gold);
             padding: 8px 16px;
             border-radius: 50px;
-            margin-bottom: 14px;
+            margin-bottom: 12px;
             box-shadow: 0 4px 15px rgba(0,0,0,0.4);
         }
 
@@ -347,18 +356,20 @@
             outline: none;
         }
 
+        /* Formato vertical 9:16 optimizado para Story / Reel de móvil */
         .story-card {
             width: 100%;
-            max-width: 380px;
-            min-height: 650px;
-            background: linear-gradient(145deg, #1f293d 0%, #090d14 100%);
+            max-width: 390px;
+            aspect-ratio: 9 / 16;
+            max-height: 76vh;
+            background: linear-gradient(155deg, #1f293d 0%, #0b0f19 55%, #070a10 100%);
             border: 3px solid var(--accent-gold);
             border-radius: 28px;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), 0 0 80px rgba(217, 167, 74, 0.25);
+            box-shadow: 0 20px 55px rgba(0, 0, 0, 0.7), 0 0 85px rgba(217, 167, 74, 0.24);
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            padding: 30px 26px;
+            padding: 24px 22px;
             position: relative;
             overflow: hidden;
             text-align: center;
@@ -367,14 +378,14 @@
         .story-card::before {
             content: '';
             position: absolute;
-            top: -60px;
-            right: -60px;
-            width: 200px;
-            height: 200px;
+            top: -70px;
+            right: -70px;
+            width: 230px;
+            height: 230px;
             background: linear-gradient(135deg, #E63946, #D9A74A);
             border-radius: 50%;
-            filter: blur(55px);
-            opacity: 0.4;
+            filter: blur(60px);
+            opacity: 0.42;
             z-index: 1;
         }
 
@@ -383,14 +394,14 @@
             z-index: 2;
             display: flex;
             flex-direction: column;
-            flex-grow: 1;
+            height: 100%;
             justify-content: space-between;
-            gap: 12px;
+            gap: 10px;
         }
 
         .story-header-top {
             font-family: 'Permanent Marker', cursive;
-            font-size: 1.1rem;
+            font-size: 1.08rem;
             color: #D9A74A;
             letter-spacing: 2px;
             text-transform: uppercase;
@@ -401,19 +412,19 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            gap: 14px;
+            gap: 12px;
             flex-grow: 1;
             width: 100%;
         }
 
         .story-big-icon {
-            font-size: 3.6rem;
+            font-size: 3.5rem;
             color: #E63946;
             filter: drop-shadow(0 6px 15px rgba(230, 57, 70, 0.5));
         }
 
         .story-title-label {
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             font-weight: 800;
             color: #94A3B8;
             letter-spacing: 2px;
@@ -432,7 +443,7 @@
         }
 
         .story-subtext {
-            font-size: 0.95rem;
+            font-size: 0.94rem;
             color: #94A3B8;
             line-height: 1.4;
             padding: 0 8px;
@@ -444,9 +455,9 @@
             background: rgba(217, 167, 74, 0.16);
             border: 1px solid #D9A74A;
             color: #D9A74A;
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             font-weight: 800;
-            padding: 4px 12px;
+            padding: 4px 14px;
             border-radius: 20px;
             letter-spacing: 1px;
             text-transform: uppercase;
@@ -454,53 +465,50 @@
 
         .story-top-summary-row {
             display: grid;
-            grid-template-columns: 1.15fr 1fr;
-            gap: 8px;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
             width: 100%;
         }
 
         .story-kpi-box {
             background: rgba(255, 255, 255, 0.06);
-            border: 1px solid rgba(217, 167, 74, 0.35);
-            border-radius: 12px;
-            padding: 8px 10px;
+            border: 1px solid rgba(217, 167, 74, 0.38);
+            border-radius: 14px;
+            padding: 10px 10px;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            gap: 2px;
+            gap: 4px;
         }
 
         .story-kpi-label {
-            font-size: 0.68rem;
+            font-size: 0.7rem;
             font-weight: 800;
             color: #94A3B8;
             text-transform: uppercase;
-            letter-spacing: 0.6px;
+            letter-spacing: 0.7px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
         }
 
         .story-kpi-value {
-            font-size: 1.45rem;
+            font-size: 1.65rem;
             font-weight: 900;
             color: #ffffff;
-            line-height: 1.1;
+            line-height: 1.05;
         }
 
         .story-kpi-value.gold {
             color: #D9A74A;
         }
 
-        .story-kpi-sub {
-            font-size: 0.62rem;
-            color: #94A3B8;
-            line-height: 1.15;
-        }
-
         .story-split-box {
             background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(51, 65, 85, 0.9);
-            border-radius: 14px;
-            padding: 10px 13px;
+            border: 1px solid rgba(51, 65, 85, 0.95);
+            border-radius: 15px;
+            padding: 10px 14px;
             width: 100%;
             text-align: left;
             display: flex;
@@ -512,12 +520,12 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-            padding-bottom: 4px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+            padding-bottom: 5px;
         }
 
         .story-split-title {
-            font-size: 0.78rem;
+            font-size: 0.8rem;
             font-weight: 800;
             color: #D9A74A;
             text-transform: uppercase;
@@ -528,7 +536,7 @@
         }
 
         .story-split-count {
-            font-size: 1.25rem;
+            font-size: 1.3rem;
             font-weight: 900;
             color: #E63946;
             line-height: 1;
@@ -538,14 +546,14 @@
             list-style: none;
             display: flex;
             flex-direction: column;
-            gap: 3.5px;
+            gap: 4px;
         }
 
         .story-mini-item {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            font-size: 0.76rem;
+            font-size: 0.78rem;
             color: #E2E8F0;
             line-height: 1.25;
         }
@@ -555,7 +563,7 @@
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
-            max-width: 210px;
+            max-width: 225px;
         }
 
         .story-mini-item.more-row span:first-child {
@@ -566,10 +574,10 @@
         .story-mini-badge {
             background: rgba(217, 167, 74, 0.18);
             color: #D9A74A;
-            padding: 1px 6px;
+            padding: 1px 7px;
             border-radius: 10px;
             font-weight: 700;
-            font-size: 0.68rem;
+            font-size: 0.7rem;
             flex-shrink: 0;
         }
 
@@ -594,9 +602,9 @@
 
         .story-footer-brand {
             font-family: 'Permanent Marker', cursive;
-            font-size: 0.88rem;
+            font-size: 0.9rem;
             color: #D9A74A;
-            border-top: 1px solid rgba(255,255,255,0.1);
+            border-top: 1px solid rgba(255,255,255,0.12);
             padding-top: 10px;
             display: flex;
             justify-content: space-between;
@@ -607,7 +615,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-top: 16px;
+            margin-top: 14px;
             gap: 12px;
         }
 
@@ -641,9 +649,9 @@
 
         .close-modal-btn {
             position: absolute;
-            top: 20px;
-            right: 20px;
-            background: rgba(0,0,0,0.6);
+            top: 18px;
+            right: 18px;
+            background: rgba(0,0,0,0.65);
             border: none;
             color: #fff;
             font-size: 1.3rem;
@@ -751,11 +759,11 @@
         </footer>
     </div>
 
-    <!-- MODAL STORIES -->
+    <!-- MODAL STORIES / REEL -->
     <div class="modal-overlay" id="storyModal">
         <button class="close-modal-btn" onclick="cerrarStoryModal()"><i class="fa-solid fa-xmark"></i></button>
         
-        <div style="display: flex; flex-direction: column; align-items: center;">
+        <div class="story-modal-stack">
             <!-- Selector de persona / resumen general -->
             <div class="story-member-bar">
                 <label for="storyMemberSelect"><i class="fa-solid fa-user-astronaut" style="color: #D9A74A; margin-right: 4px;"></i> Recap de:</label>
@@ -890,7 +898,7 @@
         const systemCounts = {};
         const monthCounts = {};
 
-        const miembrosMap = new Map(); // norm -> display name
+        const miembrosMap = new Map();
         const sesionesValidasAnio = [];
 
         globalDataRows.forEach(row => {
@@ -1234,8 +1242,6 @@
                 year: selectedYear,
                 totalSesiones: stats.totalSesiones,
                 viernesSinJugar: viernesSinJugarTotal,
-                diasSinRol: diasSinRolGlobal,
-                ausenciasIndividuales: stats.ausenciasIndividuales,
                 comoJugador: stats.comoJugador,
                 comoDj: stats.comoDj,
                 topJugados: topJugados,
@@ -1290,20 +1296,18 @@
                     <i class="fa-solid fa-dice-d20" style="margin-right: 5px;"></i> Los viernes, Rol
                 </div>
                 
-                <div class="story-center-body" style="gap: 10px;">
+                <div class="story-center-body">
                     <span class="story-member-badge"><i class="fa-solid fa-user"></i> ${slide.member} &bull; ${slide.year}</span>
 
-                    <!-- Resumen: Viernes de Rol + Viernes sin jugar (sin rol + ausencias) -->
+                    <!-- Resumen: Viernes de Rol + Sin jugar -->
                     <div class="story-top-summary-row">
                         <div class="story-kpi-box">
                             <span class="story-kpi-label"><i class="fa-solid fa-dice-d20" style="color: #E63946;"></i> Viernes de Rol</span>
                             <span class="story-kpi-value">${slide.totalSesiones}</span>
-                            <span class="story-kpi-sub">Jugados + dirigidos</span>
                         </div>
                         <div class="story-kpi-box">
                             <span class="story-kpi-label"><i class="fa-solid fa-calendar-xmark" style="color: #D9A74A;"></i> Sin jugar</span>
                             <span class="story-kpi-value gold">${slide.viernesSinJugar}</span>
-                            <span class="story-kpi-sub">${slide.diasSinRol} sin rol + ${slide.ausenciasIndividuales} aus.</span>
                         </div>
                     </div>
 
@@ -1360,19 +1364,43 @@
         `;
     }
 
+    // Exporta en formato vertical 9:16 (1080x1920) ideal para Story / Reel de móvil
     function descargarStoryImagen() {
         const cardElement = document.getElementById('captureStoryCard');
         const selectedMember = document.getElementById('storyMemberSelect').value;
         const suffix = selectedMember === 'GENERAL' ? `Comunidad-${currentSlideIndex + 1}` : selectedMember.replace(/\s+/g, '');
-        
+
+        const targetWidth = 1080;
+        const targetHeight = 1920;
+        const rect = cardElement.getBoundingClientRect();
+        const scaleX = targetWidth / rect.width;
+        const scaleY = targetHeight / rect.height;
+        const captureScale = Math.max(scaleX, scaleY);
+
         html2canvas(cardElement, {
-            scale: 2,
+            scale: captureScale,
             useCORS: true,
-            backgroundColor: null
-        }).then(canvas => {
+            backgroundColor: '#0b0f19'
+        }).then(sourceCanvas => {
+            const reelCanvas = document.createElement('canvas');
+            reelCanvas.width = targetWidth;
+            reelCanvas.height = targetHeight;
+            const ctx = reelCanvas.getContext('2d');
+
+            ctx.fillStyle = '#090d16';
+            ctx.fillRect(0, 0, targetWidth, targetHeight);
+
+            const drawRatio = Math.min(targetWidth / sourceCanvas.width, targetHeight / sourceCanvas.height);
+            const drawW = sourceCanvas.width * drawRatio;
+            const drawH = sourceCanvas.height * drawRatio;
+            const offsetX = (targetWidth - drawW) / 2;
+            const offsetY = (targetHeight - drawH) / 2;
+
+            ctx.drawImage(sourceCanvas, offsetX, offsetY, drawW, drawH);
+
             const link = document.createElement('a');
-            link.download = `ViernesRol-Recap-${suffix}.png`;
-            link.href = canvas.toDataURL('image/png');
+            link.download = `ViernesRol-Reel-${suffix}.png`;
+            link.href = reelCanvas.toDataURL('image/png');
             link.click();
         }).catch(err => {
             console.error('Error al generar la imagen:', err);
