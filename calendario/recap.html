@@ -308,10 +308,43 @@
             align-items: center;
             z-index: 10000;
             padding: 15px;
+            overflow-y: auto;
         }
 
         .modal-overlay.active {
             display: flex;
+        }
+
+        .story-member-bar {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background-color: var(--card-bg);
+            border: 1px solid var(--accent-gold);
+            padding: 8px 16px;
+            border-radius: 50px;
+            margin-bottom: 14px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+        }
+
+        .story-member-bar label {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #E2E8F0;
+        }
+
+        .story-member-select {
+            background-color: #121824;
+            color: #D9A74A;
+            border: 1px solid #D9A74A;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-family: 'Inter', sans-serif;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            outline: none;
         }
 
         .story-card {
@@ -325,7 +358,7 @@
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            padding: 40px 30px;
+            padding: 36px 28px;
             position: relative;
             overflow: hidden;
             text-align: center;
@@ -357,7 +390,7 @@
         .story-header-top {
             font-family: 'Permanent Marker', cursive;
             font-size: 1.15rem;
-            color: var(--accent-gold);
+            color: #D9A74A;
             letter-spacing: 2px;
             text-transform: uppercase;
         }
@@ -367,20 +400,20 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            gap: 22px;
+            gap: 20px;
             flex-grow: 1;
         }
 
         .story-big-icon {
-            font-size: 4rem;
-            color: var(--marker-red);
+            font-size: 3.8rem;
+            color: #E63946;
             filter: drop-shadow(0 6px 15px rgba(230, 57, 70, 0.5));
         }
 
         .story-title-label {
-            font-size: 0.95rem;
+            font-size: 0.9rem;
             font-weight: 800;
-            color: var(--text-muted);
+            color: #94A3B8;
             letter-spacing: 2px;
             text-transform: uppercase;
         }
@@ -397,19 +430,149 @@
         }
 
         .story-subtext {
-            font-size: 1rem;
-            color: var(--text-muted);
-            line-height: 1.5;
-            padding: 0 10px;
+            font-size: 0.98rem;
+            color: #94A3B8;
+            line-height: 1.45;
+            padding: 0 8px;
             font-weight: 500;
+        }
+
+        /* Estilos específicos para las tarjetas personales de 2 slides */
+        .story-member-badge {
+            background: rgba(217, 167, 74, 0.16);
+            border: 1px solid #D9A74A;
+            color: #D9A74A;
+            font-size: 0.85rem;
+            font-weight: 800;
+            padding: 4px 14px;
+            border-radius: 20px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .story-pill-stat {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(217, 167, 74, 0.35);
+            border-radius: 14px;
+            padding: 12px 18px;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 6px;
+        }
+
+        .story-pill-stat .pill-label {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #E2E8F0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .story-pill-stat .pill-value {
+            font-size: 1.3rem;
+            font-weight: 900;
+            color: #D9A74A;
+        }
+
+        .story-split-box {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(51, 65, 85, 0.9);
+            border-radius: 16px;
+            padding: 14px 16px;
+            width: 100%;
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .story-split-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 6px;
+        }
+
+        .story-split-title {
+            font-size: 0.82rem;
+            font-weight: 800;
+            color: #D9A74A;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .story-split-count {
+            font-size: 1.35rem;
+            font-weight: 900;
+            color: #E63946;
+            line-height: 1;
+        }
+
+        .story-mini-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .story-mini-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.8rem;
+            color: #E2E8F0;
+        }
+
+        .story-mini-item span:first-child {
+            font-weight: 600;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 210px;
+        }
+
+        .story-mini-badge {
+            background: rgba(217, 167, 74, 0.18);
+            color: #D9A74A;
+            padding: 1px 7px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.72rem;
+            flex-shrink: 0;
+        }
+
+        .story-slide-dots {
+            display: flex;
+            justify-content: center;
+            gap: 6px;
+            margin-bottom: 6px;
+        }
+
+        .story-dot {
+            width: 24px;
+            height: 4px;
+            border-radius: 4px;
+            background: rgba(255, 255, 255, 0.2);
+            transition: background 0.2s;
+        }
+
+        .story-dot.active {
+            background: #D9A74A;
         }
 
         .story-footer-brand {
             font-family: 'Permanent Marker', cursive;
-            font-size: 0.95rem;
-            color: var(--accent-gold);
+            font-size: 0.9rem;
+            color: #D9A74A;
             border-top: 1px solid rgba(255,255,255,0.1);
-            padding-top: 15px;
+            padding-top: 12px;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -419,15 +582,15 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-top: 20px;
-            gap: 15px;
+            margin-top: 16px;
+            gap: 12px;
         }
 
         .modal-btn {
             background-color: var(--card-bg);
             color: var(--text-main);
             border: 2px solid var(--accent-gold);
-            padding: 10px 18px;
+            padding: 10px 16px;
             border-radius: 8px;
             font-weight: 600;
             cursor: pointer;
@@ -568,6 +731,14 @@
         <button class="close-modal-btn" onclick="cerrarStoryModal()"><i class="fa-solid fa-xmark"></i></button>
         
         <div style="display: flex; flex-direction: column; align-items: center;">
+            <!-- Selector de persona / resumen general -->
+            <div class="story-member-bar">
+                <label for="storyMemberSelect"><i class="fa-solid fa-user-astronaut" style="color: #D9A74A; margin-right: 4px;"></i> Wrapped de:</label>
+                <select id="storyMemberSelect" class="story-member-select" onchange="cambiarMiembroStory()">
+                    <option value="GENERAL">Comunidad (General)</option>
+                </select>
+            </div>
+
             <div class="story-card" id="captureStoryCard">
                 <div class="story-content" id="storyContentArea">
                 </div>
@@ -592,6 +763,9 @@
     let globalDataRows = [];
     let currentSlideIndex = 0;
     let storySlidesData = [];
+    let generalStorySlides = [];
+    let memberStatsByYear = {};
+    let diasSinRolGlobal = 0;
 
     const nombresMeses = {
         '01': 'Enero', '02': 'Febrero', '03': 'Marzo', '04': 'Abril',
@@ -681,6 +855,10 @@
         const systemCounts = {};
         const monthCounts = {};
 
+        // Para estadísticas individuales por miembro
+        const miembrosSet = new Set();
+        const sesionesValidasAnio = [];
+
         globalDataRows.forEach(row => {
             const columns = row.split(/,(?=(?:(?:[^"]*"){2})*[^"]*$)/).map(col => col.replace(/^"|"$/g, '').trim());
             
@@ -695,13 +873,13 @@
             const aventuraUpper = aventuraOriginal.toUpperCase();
             const sistemaUpper = sistema.toUpperCase();
 
-            // Detectar filas de "NO HAY ROL" para contar los viernes que se ha fallado/descansado
+            // Detectar filas de "NO HAY ROL" (no computan como partidas ni como ausencias individuales)
             if (fechaStr) {
                 const partes = fechaStr.split('/');
                 if (partes.length === 3 && partes[2] === selectedYear) {
                     if (juegoUpper.includes('NO HAY ROL') || aventuraUpper.includes('NO HAY ROL') || sistemaUpper.includes('NO HAY ROL')) {
                         diasSinRolCount++;
-                        return; // No computa como partida jugada
+                        return;
                     }
                 }
             }
@@ -719,19 +897,85 @@
                         mesasLlenasCount++;
                     }
 
-                    if (dj && !dj.toUpperCase().includes('DIRECTOR')) {
-                        djCounts[dj] = (djCounts[dj] || 0) + 1;
+                    const djLimpio = (dj && !dj.toUpperCase().includes('DIRECTOR')) ? dj : '';
+                    if (djLimpio) {
+                        djCounts[djLimpio] = (djCounts[djLimpio] || 0) + 1;
+                        miembrosSet.add(djLimpio);
                     }
 
+                    const sistemaLimpio = (sistema && sistema.toUpperCase() !== 'SISTEMA') ? sistema : 'Otro';
                     if (sistema && sistema.toUpperCase() !== 'SISTEMA') {
                         systemCounts[sistema] = (systemCounts[sistema] || 0) + 1;
                     }
+
+                    // Extraer ausentes limpios de la columna F
+                    let listaAusentes = [];
+                    if (ausencias && ausencias !== '-' && ausencias !== '0') {
+                        listaAusentes = ausencias.split(',').map(a => a.trim()).filter(a => a.length > 0 && a !== '-');
+                        listaAusentes.forEach(nombre => miembrosSet.add(nombre));
+                    }
+
+                    sesionesValidasAnio.push({
+                        dj: djLimpio,
+                        sistema: sistemaLimpio,
+                        ausentes: listaAusentes
+                    });
 
                     const mesNum = partes[1];
                     monthCounts[mesNum] = (monthCounts[mesNum] || 0) + 1;
                 }
             }
         });
+
+        diasSinRolGlobal = diasSinRolCount;
+
+        // Calcular estadísticas individuales para cada miembro detectado
+        memberStatsByYear = {};
+        const miembrosOrdenados = Array.from(miembrosSet).sort((a, b) => a.localeCompare(b, 'es'));
+
+        miembrosOrdenados.forEach(persona => {
+            memberStatsByYear[persona] = {
+                totalSesiones: 0,
+                comoJugador: 0,
+                comoDj: 0,
+                sistemasJugados: {},
+                sistemasDirigidos: {}
+            };
+        });
+
+        sesionesValidasAnio.forEach(sesion => {
+            miembrosOrdenados.forEach(persona => {
+                const personaLower = persona.toLowerCase();
+                const estaAusente = sesion.ausentes.some(a => a.toLowerCase() === personaLower);
+
+                // Si estuvo ausente ese viernes, no suma ni como jugador ni como DJ
+                if (estaAusente) return;
+
+                if (sesion.dj && sesion.dj.toLowerCase() === personaLower) {
+                    memberStatsByYear[persona].comoDj++;
+                    memberStatsByYear[persona].totalSesiones++;
+                    memberStatsByYear[persona].sistemasDirigidos[sesion.sistema] = (memberStatsByYear[persona].sistemasDirigidos[sesion.sistema] || 0) + 1;
+                } else {
+                    memberStatsByYear[persona].comoJugador++;
+                    memberStatsByYear[persona].totalSesiones++;
+                    memberStatsByYear[persona].sistemasJugados[sesion.sistema] = (memberStatsByYear[persona].sistemasJugados[sesion.sistema] || 0) + 1;
+                }
+            });
+        });
+
+        // Actualizar el desplegable de miembros en el modal Story
+        const memberSelect = document.getElementById('storyMemberSelect');
+        const prevSelectedMember = memberSelect.value;
+        memberSelect.innerHTML = '<option value="GENERAL">Comunidad (General)</option>';
+        miembrosOrdenados.forEach(persona => {
+            const opt = document.createElement('option');
+            opt.value = persona;
+            opt.textContent = persona;
+            memberSelect.appendChild(opt);
+        });
+        if (prevSelectedMember && (prevSelectedMember === 'GENERAL' || miembrosOrdenados.includes(prevSelectedMember))) {
+            memberSelect.value = prevSelectedMember;
+        }
 
         if (totalPartidas === 0 && diasSinRolCount === 0) {
             statsContainer.innerHTML = `<p style="color: var(--text-muted); grid-column: 1 / -1; text-align: center;">No hay registros para el año ${selectedYear}.</p>`;
@@ -749,8 +993,9 @@
         const mesReyNum = topMonths.length > 0 ? topMonths[0][0] : '01';
         const mesMasRolero = nombresMeses[mesReyNum] || 'Desconocido';
 
-        storySlidesData = [
+        generalStorySlides = [
             {
+                type: 'general',
                 tag: `RECAP ANUAL ${selectedYear}`,
                 icon: 'fa-dice-d20',
                 title: 'SESIONES',
@@ -758,6 +1003,7 @@
                 desc: 'Viernes de rol épicos celebrados y apuntados en el calendario.'
             },
             {
+                type: 'general',
                 tag: `DESCANSO DE HÉROES ${selectedYear}`,
                 icon: 'fa-mug-hot',
                 title: 'VIERNES SIN ROL',
@@ -765,6 +1011,7 @@
                 desc: 'Viernes de tregua donde las tabernas cerraron y no hubo partida.'
             },
             {
+                type: 'general',
                 tag: `GUARDIÁN DE LA MESA ${selectedYear}`,
                 icon: 'fa-user-shield',
                 title: 'TOP DJ',
@@ -772,6 +1019,7 @@
                 desc: 'El director de juego que más veces ha preparado mazmorras y tramas.'
             },
             {
+                type: 'general',
                 tag: `SISTEMA ESTRELLA ${selectedYear}`,
                 icon: 'fa-book-skull',
                 title: 'FAVORITO',
@@ -779,6 +1027,7 @@
                 desc: `El reglamento favorito de entre los ${totalSistemasDistintos} sistemas diferentes jugados este año.`
             },
             {
+                type: 'general',
                 tag: `TEMPORADA ${selectedYear}`,
                 icon: 'fa-calendar-check',
                 title: 'MES MÁS ROLERO',
@@ -786,6 +1035,7 @@
                 desc: 'El mes con mayor concentración y asistencia de partidas.'
             },
             {
+                type: 'general',
                 tag: `ASISTENCIA PERFECTA ${selectedYear}`,
                 icon: 'fa-users',
                 title: 'MESA LLENA',
@@ -793,6 +1043,8 @@
                 desc: 'Partidas donde el grupo al completo se reunió sin ninguna baja.'
             }
         ];
+
+        construirSlidesStoryActual();
 
         let htmlDjsList = '';
         topDjs.slice(0, 6).forEach(([dj, count], index) => {
@@ -874,7 +1126,47 @@
         `;
     }
 
+    function construirSlidesStoryActual() {
+        const selectedYear = document.getElementById('yearSelect').value;
+        const selectedMember = document.getElementById('storyMemberSelect').value;
+
+        if (selectedMember === 'GENERAL' || !memberStatsByYear[selectedMember]) {
+            storySlidesData = generalStorySlides;
+            return;
+        }
+
+        const stats = memberStatsByYear[selectedMember];
+        const topJugados = Object.entries(stats.sistemasJugados).sort((a, b) => b[1] - a[1]);
+        const topDirigidos = Object.entries(stats.sistemasDirigidos).sort((a, b) => b[1] - a[1]);
+
+        storySlidesData = [
+            {
+                type: 'member-summary',
+                member: selectedMember,
+                year: selectedYear,
+                totalSesiones: stats.totalSesiones,
+                diasSinRol: diasSinRolGlobal
+            },
+            {
+                type: 'member-details',
+                member: selectedMember,
+                year: selectedYear,
+                comoJugador: stats.comoJugador,
+                comoDj: stats.comoDj,
+                topJugados: topJugados,
+                topDirigidos: topDirigidos
+            }
+        ];
+    }
+
+    function cambiarMiembroStory() {
+        currentSlideIndex = 0;
+        construirSlidesStoryActual();
+        renderizarSlideStory();
+    }
+
     function abrirStoryModal() {
+        construirSlidesStoryActual();
         if (storySlidesData.length === 0) return;
         currentSlideIndex = 0;
         renderizarSlideStory();
@@ -899,9 +1191,104 @@
         const slide = storySlidesData[currentSlideIndex];
         const contentArea = document.getElementById('storyContentArea');
 
+        const dotsHtml = storySlidesData.map((_, idx) => 
+            `<span class="story-dot ${idx === currentSlideIndex ? 'active' : ''}"></span>`
+        ).join('');
+
+        if (slide.type === 'member-summary') {
+            contentArea.innerHTML = `
+                <div>
+                    <div class="story-slide-dots">${dotsHtml}</div>
+                    <div class="story-header-top">
+                        <i class="fa-solid fa-dice-d20" style="margin-right: 5px;"></i> Los viernes, Rol
+                    </div>
+                </div>
+                
+                <div class="story-center-body">
+                    <span class="story-member-badge"><i class="fa-solid fa-user"></i> ${slide.member} &bull; ${slide.year}</span>
+                    <div class="story-big-icon"><i class="fa-solid fa-dice-d20"></i></div>
+                    <div class="story-title-label">TOTAL VIERNES DE ROL</div>
+                    <div class="story-main-value">${slide.totalSesiones}</div>
+                    <p class="story-subtext">Sesiones vividas este año entre partidas jugadas y dirigidas.</p>
+
+                    <div class="story-pill-stat">
+                        <span class="pill-label"><i class="fa-solid fa-mug-hot" style="color: #D9A74A;"></i> Viernes sin rol</span>
+                        <span class="pill-value">${slide.diasSinRol}</span>
+                    </div>
+                </div>
+
+                <div class="story-footer-brand">
+                    <span>#ViernesRol</span>
+                    <span>5º Elemento (ZGZ) 🎲</span>
+                </div>
+            `;
+            return;
+        }
+
+        if (slide.type === 'member-details') {
+            const listaJugadosHtml = slide.topJugados.length > 0
+                ? slide.topJugados.slice(0, 4).map(([sys, count]) => `
+                    <li class="story-mini-item">
+                        <span title="${sys}">${sys}</span>
+                        <span class="story-mini-badge">${count} ${count === 1 ? 'vez' : 'veces'}</span>
+                    </li>
+                `).join('')
+                : '<li class="story-mini-item"><span style="color: #94A3B8;">Sin partidas como jugador</span></li>';
+
+            const listaDirigidosHtml = slide.topDirigidos.length > 0
+                ? slide.topDirigidos.slice(0, 4).map(([sys, count]) => `
+                    <li class="story-mini-item">
+                        <span title="${sys}">${sys}</span>
+                        <span class="story-mini-badge">${count} ${count === 1 ? 'vez' : 'veces'}</span>
+                    </li>
+                `).join('')
+                : '<li class="story-mini-item"><span style="color: #94A3B8;">Sin partidas dirigidas</span></li>';
+
+            contentArea.innerHTML = `
+                <div>
+                    <div class="story-slide-dots">${dotsHtml}</div>
+                    <div class="story-header-top">
+                        <i class="fa-solid fa-dice-d20" style="margin-right: 5px;"></i> Los viernes, Rol
+                    </div>
+                </div>
+                
+                <div class="story-center-body" style="gap: 12px;">
+                    <span class="story-member-badge"><i class="fa-solid fa-user"></i> ${slide.member} &bull; ${slide.year}</span>
+
+                    <!-- Bloque Jugador -->
+                    <div class="story-split-box">
+                        <div class="story-split-header">
+                            <span class="story-split-title"><i class="fa-solid fa-hat-wizard"></i> Como Jugador</span>
+                            <span class="story-split-count">${slide.comoJugador}</span>
+                        </div>
+                        <ul class="story-mini-list">${listaJugadosHtml}</ul>
+                    </div>
+
+                    <!-- Bloque Director de Juego -->
+                    <div class="story-split-box">
+                        <div class="story-split-header">
+                            <span class="story-split-title"><i class="fa-solid fa-user-shield"></i> Como Director</span>
+                            <span class="story-split-count">${slide.comoDj}</span>
+                        </div>
+                        <ul class="story-mini-list">${listaDirigidosHtml}</ul>
+                    </div>
+                </div>
+
+                <div class="story-footer-brand">
+                    <span>#ViernesRol</span>
+                    <span>5º Elemento (ZGZ) 🎲</span>
+                </div>
+            `;
+            return;
+        }
+
+        // Vista general de comunidad
         contentArea.innerHTML = `
-            <div class="story-header-top">
-                <i class="fa-solid fa-dice-d20" style="margin-right: 5px;"></i> Los viernes, Rol
+            <div>
+                <div class="story-slide-dots">${dotsHtml}</div>
+                <div class="story-header-top">
+                    <i class="fa-solid fa-dice-d20" style="margin-right: 5px;"></i> Los viernes, Rol
+                </div>
             </div>
             
             <div class="story-center-body">
@@ -913,13 +1300,15 @@
 
             <div class="story-footer-brand">
                 <span>#ViernesRol</span>
-                <span>Zaragoza 🎲</span>
+                <span>5º Elemento (ZGZ) 🎲</span>
             </div>
         `;
     }
 
     function descargarStoryImagen() {
         const cardElement = document.getElementById('captureStoryCard');
+        const selectedMember = document.getElementById('storyMemberSelect').value;
+        const suffix = selectedMember === 'GENERAL' ? 'Comunidad' : selectedMember.replace(/\s+/g, '');
         
         html2canvas(cardElement, {
             scale: 2,
@@ -927,7 +1316,7 @@
             backgroundColor: null
         }).then(canvas => {
             const link = document.createElement('a');
-            link.download = `ViernesRol-Recap-${currentSlideIndex + 1}.png`;
+            link.download = `ViernesRol-Recap-${suffix}-${currentSlideIndex + 1}.png`;
             link.href = canvas.toDataURL('image/png');
             link.click();
         }).catch(err => {
