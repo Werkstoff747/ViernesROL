@@ -350,7 +350,7 @@
         .story-card {
             width: 100%;
             max-width: 380px;
-            height: 650px;
+            min-height: 650px;
             background: linear-gradient(145deg, #1f293d 0%, #090d14 100%);
             border: 3px solid var(--accent-gold);
             border-radius: 28px;
@@ -358,7 +358,7 @@
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            padding: 36px 28px;
+            padding: 30px 26px;
             position: relative;
             overflow: hidden;
             text-align: center;
@@ -383,13 +383,14 @@
             z-index: 2;
             display: flex;
             flex-direction: column;
-            height: 100%;
+            flex-grow: 1;
             justify-content: space-between;
+            gap: 12px;
         }
 
         .story-header-top {
             font-family: 'Permanent Marker', cursive;
-            font-size: 1.15rem;
+            font-size: 1.1rem;
             color: #D9A74A;
             letter-spacing: 2px;
             text-transform: uppercase;
@@ -400,12 +401,13 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            gap: 20px;
+            gap: 14px;
             flex-grow: 1;
+            width: 100%;
         }
 
         .story-big-icon {
-            font-size: 3.8rem;
+            font-size: 3.6rem;
             color: #E63946;
             filter: drop-shadow(0 6px 15px rgba(230, 57, 70, 0.5));
         }
@@ -419,7 +421,7 @@
         }
 
         .story-main-value {
-            font-size: 3rem;
+            font-size: 2.8rem;
             font-family: 'Inter', sans-serif;
             font-weight: 900;
             color: #ffffff;
@@ -430,63 +432,74 @@
         }
 
         .story-subtext {
-            font-size: 0.98rem;
+            font-size: 0.95rem;
             color: #94A3B8;
-            line-height: 1.45;
+            line-height: 1.4;
             padding: 0 8px;
             font-weight: 500;
         }
 
-        /* Estilos específicos para las tarjetas personales de 2 slides */
+        /* Estilos tarjeta única personal */
         .story-member-badge {
             background: rgba(217, 167, 74, 0.16);
             border: 1px solid #D9A74A;
             color: #D9A74A;
-            font-size: 0.85rem;
+            font-size: 0.8rem;
             font-weight: 800;
-            padding: 4px 14px;
+            padding: 4px 12px;
             border-radius: 20px;
             letter-spacing: 1px;
             text-transform: uppercase;
         }
 
-        .story-pill-stat {
+        .story-top-summary-row {
+            display: grid;
+            grid-template-columns: 1.25fr 1fr;
+            gap: 8px;
+            width: 100%;
+        }
+
+        .story-kpi-box {
             background: rgba(255, 255, 255, 0.06);
             border: 1px solid rgba(217, 167, 74, 0.35);
-            border-radius: 14px;
-            padding: 12px 18px;
-            width: 100%;
+            border-radius: 12px;
+            padding: 8px 10px;
             display: flex;
+            flex-direction: column;
             align-items: center;
-            justify-content: space-between;
-            margin-top: 6px;
+            justify-content: center;
+            gap: 2px;
         }
 
-        .story-pill-stat .pill-label {
-            font-size: 0.85rem;
-            font-weight: 700;
-            color: #E2E8F0;
-            display: flex;
-            align-items: center;
-            gap: 8px;
+        .story-kpi-label {
+            font-size: 0.68rem;
+            font-weight: 800;
+            color: #94A3B8;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
         }
 
-        .story-pill-stat .pill-value {
-            font-size: 1.3rem;
+        .story-kpi-value {
+            font-size: 1.45rem;
             font-weight: 900;
+            color: #ffffff;
+            line-height: 1.1;
+        }
+
+        .story-kpi-value.gold {
             color: #D9A74A;
         }
 
         .story-split-box {
             background: rgba(255, 255, 255, 0.05);
             border: 1px solid rgba(51, 65, 85, 0.9);
-            border-radius: 16px;
-            padding: 14px 16px;
+            border-radius: 14px;
+            padding: 10px 13px;
             width: 100%;
             text-align: left;
             display: flex;
             flex-direction: column;
-            gap: 8px;
+            gap: 6px;
         }
 
         .story-split-header {
@@ -494,22 +507,22 @@
             justify-content: space-between;
             align-items: center;
             border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-            padding-bottom: 6px;
+            padding-bottom: 4px;
         }
 
         .story-split-title {
-            font-size: 0.82rem;
+            font-size: 0.78rem;
             font-weight: 800;
             color: #D9A74A;
             text-transform: uppercase;
-            letter-spacing: 1px;
+            letter-spacing: 0.8px;
             display: flex;
             align-items: center;
             gap: 6px;
         }
 
         .story-split-count {
-            font-size: 1.35rem;
+            font-size: 1.25rem;
             font-weight: 900;
             color: #E63946;
             line-height: 1;
@@ -519,15 +532,16 @@
             list-style: none;
             display: flex;
             flex-direction: column;
-            gap: 5px;
+            gap: 3.5px;
         }
 
         .story-mini-item {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            font-size: 0.8rem;
+            font-size: 0.76rem;
             color: #E2E8F0;
+            line-height: 1.25;
         }
 
         .story-mini-item span:first-child {
@@ -538,13 +552,18 @@
             max-width: 210px;
         }
 
+        .story-mini-item.more-row span:first-child {
+            color: #D9A74A;
+            font-style: italic;
+        }
+
         .story-mini-badge {
             background: rgba(217, 167, 74, 0.18);
             color: #D9A74A;
-            padding: 1px 7px;
+            padding: 1px 6px;
             border-radius: 10px;
             font-weight: 700;
-            font-size: 0.72rem;
+            font-size: 0.68rem;
             flex-shrink: 0;
         }
 
@@ -552,7 +571,7 @@
             display: flex;
             justify-content: center;
             gap: 6px;
-            margin-bottom: 6px;
+            margin-bottom: 5px;
         }
 
         .story-dot {
@@ -569,10 +588,10 @@
 
         .story-footer-brand {
             font-family: 'Permanent Marker', cursive;
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             color: #D9A74A;
             border-top: 1px solid rgba(255,255,255,0.1);
-            padding-top: 12px;
+            padding-top: 10px;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -744,7 +763,7 @@
                 </div>
             </div>
 
-            <div class="modal-nav-container">
+            <div class="modal-nav-container" id="storyNavContainer">
                 <button class="modal-btn" onclick="cambiarSlide(-1)"><i class="fa-solid fa-chevron-left"></i> Anterior</button>
                 <button class="modal-btn primary" onclick="descargarStoryImagen()"><i class="fa-solid fa-download"></i> Descargar Story</button>
                 <button class="modal-btn" onclick="cambiarSlide(1)">Siguiente <i class="fa-solid fa-chevron-right"></i></button>
@@ -855,7 +874,6 @@
         const systemCounts = {};
         const monthCounts = {};
 
-        // Para estadísticas individuales por miembro
         const miembrosSet = new Set();
         const sesionesValidasAnio = [];
 
@@ -908,7 +926,6 @@
                         systemCounts[sistema] = (systemCounts[sistema] || 0) + 1;
                     }
 
-                    // Extraer ausentes limpios de la columna F
                     let listaAusentes = [];
                     if (ausencias && ausencias !== '-' && ausencias !== '0') {
                         listaAusentes = ausencias.split(',').map(a => a.trim()).filter(a => a.length > 0 && a !== '-');
@@ -929,7 +946,7 @@
 
         diasSinRolGlobal = diasSinRolCount;
 
-        // Calcular estadísticas individuales para cada miembro detectado
+        // Calcular estadísticas individuales por miembro
         memberStatsByYear = {};
         const miembrosOrdenados = Array.from(miembrosSet).sort((a, b) => a.localeCompare(b, 'es'));
 
@@ -948,7 +965,6 @@
                 const personaLower = persona.toLowerCase();
                 const estaAusente = sesion.ausentes.some(a => a.toLowerCase() === personaLower);
 
-                // Si estuvo ausente ese viernes, no suma ni como jugador ni como DJ
                 if (estaAusente) return;
 
                 if (sesion.dj && sesion.dj.toLowerCase() === personaLower) {
@@ -963,7 +979,7 @@
             });
         });
 
-        // Actualizar el desplegable de miembros en el modal Story
+        // Actualizar selector de miembros en el modal Story
         const memberSelect = document.getElementById('storyMemberSelect');
         const prevSelectedMember = memberSelect.value;
         memberSelect.innerHTML = '<option value="GENERAL">Comunidad (General)</option>';
@@ -1126,12 +1142,53 @@
         `;
     }
 
+    // Formatea un array ordenado de [sistema, veces] aplicando la regla:
+    // hasta 5 líneas si hay <= 5 sistemas; si hay > 5, muestra 4 líneas + "Y X sistemas más" en la 5.ª
+    function formatearBloqueSistemasCincoLineas(entries, textoVacio) {
+        if (!entries || entries.length === 0) {
+            return `<li class="story-mini-item"><span style="color: #94A3B8;">${textoVacio}</span></li>`;
+        }
+
+        if (entries.length <= 5) {
+            return entries.map(([sys, count]) => `
+                <li class="story-mini-item">
+                    <span title="${sys}">${sys}</span>
+                    <span class="story-mini-badge">${count} ${count === 1 ? 'vez' : 'veces'}</span>
+                </li>
+            `).join('');
+        }
+
+        const primerosCuatro = entries.slice(0, 4);
+        const restoCount = entries.length - 4;
+        const etiquetaResto = restoCount === 1 ? 'Y 1 sistema más' : `Y ${restoCount} sistemas más`;
+
+        const htmlCuatro = primerosCuatro.map(([sys, count]) => `
+            <li class="story-mini-item">
+                <span title="${sys}">${sys}</span>
+                <span class="story-mini-badge">${count} ${count === 1 ? 'vez' : 'veces'}</span>
+            </li>
+        `).join('');
+
+        return `
+            ${htmlCuatro}
+            <li class="story-mini-item more-row">
+                <span>${etiquetaResto}</span>
+            </li>
+        `;
+    }
+
     function construirSlidesStoryActual() {
         const selectedYear = document.getElementById('yearSelect').value;
         const selectedMember = document.getElementById('storyMemberSelect').value;
+        const navContainer = document.getElementById('storyNavContainer');
 
         if (selectedMember === 'GENERAL' || !memberStatsByYear[selectedMember]) {
             storySlidesData = generalStorySlides;
+            navContainer.innerHTML = `
+                <button class="modal-btn" onclick="cambiarSlide(-1)"><i class="fa-solid fa-chevron-left"></i> Anterior</button>
+                <button class="modal-btn primary" onclick="descargarStoryImagen()"><i class="fa-solid fa-download"></i> Descargar Story</button>
+                <button class="modal-btn" onclick="cambiarSlide(1)">Siguiente <i class="fa-solid fa-chevron-right"></i></button>
+            `;
             return;
         }
 
@@ -1141,22 +1198,22 @@
 
         storySlidesData = [
             {
-                type: 'member-summary',
+                type: 'member-single',
                 member: selectedMember,
                 year: selectedYear,
                 totalSesiones: stats.totalSesiones,
-                diasSinRol: diasSinRolGlobal
-            },
-            {
-                type: 'member-details',
-                member: selectedMember,
-                year: selectedYear,
+                diasSinRol: diasSinRolGlobal,
                 comoJugador: stats.comoJugador,
                 comoDj: stats.comoDj,
                 topJugados: topJugados,
                 topDirigidos: topDirigidos
             }
         ];
+
+        // Tarjeta única personal: solo botón de descargar imagen
+        navContainer.innerHTML = `
+            <button class="modal-btn primary" onclick="descargarStoryImagen()"><i class="fa-solid fa-download"></i> Descargar Story</button>
+        `;
     }
 
     function cambiarMiembroStory() {
@@ -1178,6 +1235,7 @@
     }
 
     function cambiarSlide(direccion) {
+        if (storySlidesData.length <= 1) return;
         currentSlideIndex += direccion;
         if (currentSlideIndex < 0) {
             currentSlideIndex = storySlidesData.length - 1;
@@ -1191,69 +1249,29 @@
         const slide = storySlidesData[currentSlideIndex];
         const contentArea = document.getElementById('storyContentArea');
 
-        const dotsHtml = storySlidesData.map((_, idx) => 
-            `<span class="story-dot ${idx === currentSlideIndex ? 'active' : ''}"></span>`
-        ).join('');
-
-        if (slide.type === 'member-summary') {
-            contentArea.innerHTML = `
-                <div>
-                    <div class="story-slide-dots">${dotsHtml}</div>
-                    <div class="story-header-top">
-                        <i class="fa-solid fa-dice-d20" style="margin-right: 5px;"></i> Los viernes, Rol
-                    </div>
-                </div>
-                
-                <div class="story-center-body">
-                    <span class="story-member-badge"><i class="fa-solid fa-user"></i> ${slide.member} &bull; ${slide.year}</span>
-                    <div class="story-big-icon"><i class="fa-solid fa-dice-d20"></i></div>
-                    <div class="story-title-label">TOTAL VIERNES DE ROL</div>
-                    <div class="story-main-value">${slide.totalSesiones}</div>
-                    <p class="story-subtext">Sesiones vividas este año entre partidas jugadas y dirigidas.</p>
-
-                    <div class="story-pill-stat">
-                        <span class="pill-label"><i class="fa-solid fa-mug-hot" style="color: #D9A74A;"></i> Viernes sin rol</span>
-                        <span class="pill-value">${slide.diasSinRol}</span>
-                    </div>
-                </div>
-
-                <div class="story-footer-brand">
-                    <span>#ViernesRol</span>
-                    <span>5º Elemento (ZGZ) 🎲</span>
-                </div>
-            `;
-            return;
-        }
-
-        if (slide.type === 'member-details') {
-            const listaJugadosHtml = slide.topJugados.length > 0
-                ? slide.topJugados.slice(0, 4).map(([sys, count]) => `
-                    <li class="story-mini-item">
-                        <span title="${sys}">${sys}</span>
-                        <span class="story-mini-badge">${count} ${count === 1 ? 'vez' : 'veces'}</span>
-                    </li>
-                `).join('')
-                : '<li class="story-mini-item"><span style="color: #94A3B8;">Sin partidas como jugador</span></li>';
-
-            const listaDirigidosHtml = slide.topDirigidos.length > 0
-                ? slide.topDirigidos.slice(0, 4).map(([sys, count]) => `
-                    <li class="story-mini-item">
-                        <span title="${sys}">${sys}</span>
-                        <span class="story-mini-badge">${count} ${count === 1 ? 'vez' : 'veces'}</span>
-                    </li>
-                `).join('')
-                : '<li class="story-mini-item"><span style="color: #94A3B8;">Sin partidas dirigidas</span></li>';
+        if (slide.type === 'member-single') {
+            const listaJugadosHtml = formatearBloqueSistemasCincoLineas(slide.topJugados, 'Sin partidas como jugador');
+            const listaDirigidosHtml = formatearBloqueSistemasCincoLineas(slide.topDirigidos, 'Sin partidas dirigidas');
 
             contentArea.innerHTML = `
-                <div>
-                    <div class="story-slide-dots">${dotsHtml}</div>
-                    <div class="story-header-top">
-                        <i class="fa-solid fa-dice-d20" style="margin-right: 5px;"></i> Los viernes, Rol
-                    </div>
+                <div class="story-header-top">
+                    <i class="fa-solid fa-dice-d20" style="margin-right: 5px;"></i> Los viernes, Rol
                 </div>
                 
-                <div class="story-center-body" style="gap: 12px;">
+                <div class="story-center-body" style="gap: 10px;">
                     <span class="story-member-badge"><i class="fa-solid fa-user"></i> ${slide.member} &bull; ${slide.year}</span>
+
+                    <!-- Resumen: Total viernes de rol + Viernes sin rol -->
+                    <div class="story-top-summary-row">
+                        <div class="story-kpi-box">
+                            <span class="story-kpi-label"><i class="fa-solid fa-dice-d20" style="color: #E63946;"></i> Viernes de Rol</span>
+                            <span class="story-kpi-value">${slide.totalSesiones}</span>
+                        </div>
+                        <div class="story-kpi-box">
+                            <span class="story-kpi-label"><i class="fa-solid fa-mug-hot" style="color: #D9A74A;"></i> Viernes sin rol</span>
+                            <span class="story-kpi-value gold">${slide.diasSinRol}</span>
+                        </div>
+                    </div>
 
                     <!-- Bloque Jugador -->
                     <div class="story-split-box">
@@ -1282,7 +1300,10 @@
             return;
         }
 
-        // Vista general de comunidad
+        const dotsHtml = storySlidesData.map((_, idx) => 
+            `<span class="story-dot ${idx === currentSlideIndex ? 'active' : ''}"></span>`
+        ).join('');
+
         contentArea.innerHTML = `
             <div>
                 <div class="story-slide-dots">${dotsHtml}</div>
@@ -1308,7 +1329,7 @@
     function descargarStoryImagen() {
         const cardElement = document.getElementById('captureStoryCard');
         const selectedMember = document.getElementById('storyMemberSelect').value;
-        const suffix = selectedMember === 'GENERAL' ? 'Comunidad' : selectedMember.replace(/\s+/g, '');
+        const suffix = selectedMember === 'GENERAL' ? `Comunidad-${currentSlideIndex + 1}` : selectedMember.replace(/\s+/g, '');
         
         html2canvas(cardElement, {
             scale: 2,
@@ -1316,7 +1337,7 @@
             backgroundColor: null
         }).then(canvas => {
             const link = document.createElement('a');
-            link.download = `ViernesRol-Recap-${suffix}-${currentSlideIndex + 1}.png`;
+            link.download = `ViernesRol-Recap-${suffix}.png`;
             link.href = canvas.toDataURL('image/png');
             link.click();
         }).catch(err => {
