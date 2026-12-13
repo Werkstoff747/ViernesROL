@@ -29,7 +29,6 @@
             ========================================================= */
 
         :root {
-            /* Modo Oscuro por defecto */
             --bg-main: #171D1A;
             --bg-secondary: #202923;
             --card-bg: #29352D;
@@ -46,7 +45,6 @@
             --reroll-border: #4A5D50;
             --modal-backdrop: rgba(12, 16, 14, 0.85);
 
-            /* Estados de dados */
             --die-max-bg: #405D49;
             --die-max-border: #91AD96;
             --die-max-text: #E9EEE8;
@@ -56,7 +54,6 @@
         }
 
         body.light-mode {
-            /* Modo Claro */
             --bg-main: #F7F7F2;
             --bg-secondary: #ECEFE9;
             --card-bg: #FFFFFF;
@@ -73,7 +70,6 @@
             --reroll-border: #B9C6BA;
             --modal-backdrop: rgba(37, 45, 42, 0.65);
 
-            /* Estados de dados */
             --die-max-bg: #405D49;
             --die-max-border: #2F4636;
             --die-max-text: #FFFFFF;
@@ -99,9 +95,7 @@
             transition: background-color 0.25s ease, color 0.25s ease;
         }
 
-        /* =========================================================
-            POPUP / MODAL DE BIENVENIDA
-            ========================================================= */
+        /* POPUP INICIAL */
         .modal-overlay {
             position: fixed;
             inset: 0;
@@ -200,9 +194,7 @@
             border-color: var(--primary);
         }
 
-        /* =========================================================
-            ESTRUCTURA PRINCIPAL
-            ========================================================= */
+        /* ESTRUCTURA PRINCIPAL */
         .container {
             max-width: 1450px;
             margin: 0 auto;
@@ -300,10 +292,9 @@
             transform: scale(1.06);
         }
 
-        /* LAYOUT PRINCIPAL */
         .main-layout {
             display: grid;
-            grid-template-columns: 390px 1fr;
+            grid-template-columns: 410px 1fr;
             gap: 20px;
             flex: 1;
             align-items: start;
@@ -340,23 +331,30 @@
             border-bottom: 1px solid var(--border-color);
         }
 
-        /* SELECTOR DE DADOS GENÉRICO */
+        .hidden-block {
+            display: none !important;
+        }
+
         .dice-type-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
             gap: 8px;
-            margin-bottom: 14px;
+            margin-bottom: 10px;
+        }
+
+        .dice-type-grid.cols-5 {
+            grid-template-columns: repeat(5, 1fr);
         }
 
         .dice-type-btn {
-            padding: 9px 6px;
+            padding: 8px 6px;
             border-radius: 6px;
             border: 1px solid var(--border-color);
             background: var(--bg-secondary);
             color: var(--text-main);
             font-family: 'Cinzel', serif;
             font-weight: 700;
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             cursor: pointer;
             transition: all 0.15s ease;
             text-align: center;
@@ -379,33 +377,42 @@
             gap: 12px;
         }
 
-        .inputs-row-2 {
+        .inputs-row-2,
+        .inputs-row-3 {
             display: grid;
-            grid-template-columns: 1fr 1fr;
             gap: 10px;
+        }
+
+        .inputs-row-2 {
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .inputs-row-3 {
+            grid-template-columns: repeat(3, 1fr);
         }
 
         .input-group {
             display: flex;
             flex-direction: column;
             gap: 4px;
-            font-size: 0.72rem;
+            font-size: 0.7rem;
             font-weight: 600;
             color: var(--text-secondary);
             text-transform: uppercase;
-            letter-spacing: 0.5px;
+            letter-spacing: 0.4px;
         }
 
         .input-group input,
         .input-group select {
-            padding: 8px 10px;
-            font-size: 0.9rem;
+            padding: 8px 9px;
+            font-size: 0.88rem;
             border: 1px solid var(--border-color);
             border-radius: 6px;
             background: var(--bg-secondary);
             color: var(--text-main);
             outline: none;
             transition: border-color 0.2s;
+            width: 100%;
         }
 
         .input-group input:focus,
@@ -413,32 +420,21 @@
             border-color: var(--primary);
         }
 
-        #rollButton {
-            background-color: var(--primary);
-            color: var(--primary-text);
-            border: 1px solid var(--primary);
-            padding: 11px;
-            font-size: 0.9rem;
-            font-weight: 700;
+        .system-rule-banner {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-left: 3px solid var(--primary);
             border-radius: 6px;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-top: 4px;
+            padding: 8px 10px;
+            font-size: 0.76rem;
+            color: var(--text-secondary);
+            line-height: 1.38;
         }
 
-        #rollButton:hover {
-            background-color: var(--accent);
-            border-color: var(--accent);
-            color: var(--primary-text);
-        }
-
-        .quick-presets {
+        .quick-chips {
             display: flex;
             flex-wrap: wrap;
             gap: 6px;
-            margin-top: 2px;
         }
 
         .preset-chip {
@@ -455,6 +451,69 @@
         .preset-chip:hover {
             border-color: var(--primary);
             color: var(--text-main);
+        }
+
+        #rollButton {
+            background-color: var(--primary);
+            color: var(--primary-text);
+            border: 1px solid var(--primary);
+            padding: 11px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 2px;
+        }
+
+        #rollButton:hover {
+            background-color: var(--accent);
+            border-color: var(--accent);
+            color: var(--primary-text);
+        }
+
+        /* BARRA DE DADOS SUELTOS RÁPIDOS */
+        .quick-damage-bar {
+            margin-top: 14px;
+            padding-top: 12px;
+            border-top: 1px dashed var(--border-color);
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .quick-damage-label {
+            font-size: 0.68rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-secondary);
+        }
+
+        .quick-damage-btns {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 5px;
+        }
+
+        .quick-die-btn {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            border-radius: 5px;
+            padding: 5px 2px;
+            font-size: 0.74rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .quick-die-btn:hover {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: var(--primary-text);
         }
 
         .roller-results {
@@ -481,8 +540,8 @@
         }
 
         .die-box {
-            min-width: 44px;
-            height: 44px;
+            min-width: 48px;
+            height: 46px;
             padding: 0 8px;
             border-radius: 6px;
             display: flex;
@@ -495,12 +554,12 @@
         }
 
         .die-box .die-val {
-            font-size: 1rem;
+            font-size: 0.98rem;
         }
 
         .die-box .die-tag {
-            font-size: 0.6rem;
-            opacity: 0.85;
+            font-size: 0.58rem;
+            opacity: 0.88;
             text-transform: uppercase;
         }
 
@@ -526,7 +585,7 @@
             background-color: var(--bg-secondary);
             border: 1px dashed var(--border-color);
             color: var(--text-secondary);
-            opacity: 0.55;
+            opacity: 0.52;
         }
 
         .roll-summary {
@@ -534,12 +593,11 @@
             padding: 10px 12px;
             border-left: 4px solid var(--primary);
             border-radius: 4px;
-            font-size: 0.86rem;
+            font-size: 0.85rem;
             line-height: 1.45;
             color: var(--text-main);
         }
 
-        /* TARJETA DE AYUDA / BRP */
         .info-card {
             padding: 16px;
         }
@@ -547,30 +605,21 @@
         .info-list {
             display: flex;
             flex-direction: column;
-            gap: 8px;
-            font-size: 0.8rem;
+            gap: 7px;
+            font-size: 0.78rem;
             color: var(--text-secondary);
-            line-height: 1.4;
+            line-height: 1.38;
         }
 
         .info-list strong {
             color: var(--accent);
         }
 
-        .info-list code {
-            background: var(--bg-secondary);
-            border: 1px solid var(--border-color);
-            padding: 1px 5px;
-            border-radius: 4px;
-            font-size: 0.76rem;
-            color: var(--text-main);
-        }
-
-        /* BARRA LATERAL DE CHAT CON SCROLL */
+        /* CHAT DE SALA */
         .chat-sidebar {
             display: flex;
             flex-direction: column;
-            height: 750px;
+            height: 820px;
         }
 
         .chat-header {
@@ -708,7 +757,6 @@
             background: var(--primary);
         }
 
-        /* ESTRUCTURA DE 4 COLUMNAS PARA LAS TARJETAS */
         .chat-card {
             background: var(--bg-secondary);
             border: 1px solid var(--border-color);
@@ -717,7 +765,7 @@
             font-size: 0.85rem;
             border-left: 4px solid var(--primary);
             display: grid;
-            grid-template-columns: 155px 1fr 115px 195px;
+            grid-template-columns: 155px 1fr 125px 195px;
             gap: 12px;
             align-items: center;
             transition: background-color 0.25s ease, border-color 0.25s ease;
@@ -800,14 +848,14 @@
         }
 
         .chat-mini-die {
-            min-width: 26px;
+            min-width: 28px;
             height: 24px;
             padding: 0 5px;
             border-radius: 4px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 0.75rem;
+            font-size: 0.74rem;
             font-weight: 700;
         }
 
@@ -880,6 +928,9 @@
             .header-banner-img {
                 height: 110px;
             }
+            .inputs-row-3 {
+                grid-template-columns: 1fr;
+            }
             .theme-btn-header {
                 top: 20px;
                 right: 20px;
@@ -923,65 +974,250 @@
         <div class="header-banner-wrap">
             <img src="../imagenes/lanzadorDados.jpg" alt="Lanzador de Dados — Los viernes, Rol" class="header-banner-img" onerror="this.style.display='none'">
         </div>
-        <p class="header-subtitle">Los viernes, Rol · Mesa compartida en tiempo real · d4, d6, d8, d10, d12, d20 y d100 (BRP)</p>
+        <p class="header-subtitle">Los viernes, Rol · Mesa compartida en tiempo real · Genérico, D20, Dragonbane, BRP, HITOS, Savage Worlds, YZE y 2d20</p>
     </header>
 
     <div class="main-layout">
-        <!-- Columna Izquierda: Lanzador Genérico + Notas de Uso -->
+        <!-- Columna Izquierda: Motor adaptativo por sistema -->
         <div class="left-column">
             <div class="dice-roller-box">
-                <div class="section-heading">Seleccionar Dado</div>
-
-                <div class="dice-type-grid" id="diceTypeGrid">
-                    <button type="button" class="dice-type-btn" data-sides="4" onclick="seleccionarDado(4)">d4</button>
-                    <button type="button" class="dice-type-btn" data-sides="6" onclick="seleccionarDado(6)">d6</button>
-                    <button type="button" class="dice-type-btn" data-sides="8" onclick="seleccionarDado(8)">d8</button>
-                    <button type="button" class="dice-type-btn" data-sides="10" onclick="seleccionarDado(10)">d10</button>
-                    <button type="button" class="dice-type-btn" data-sides="12" onclick="seleccionarDado(12)">d12</button>
-                    <button type="button" class="dice-type-btn active" data-sides="20" onclick="seleccionarDado(20)">d20</button>
-                    <button type="button" class="dice-type-btn" data-sides="100" onclick="seleccionarDado(100)">d100</button>
-                </div>
+                <div class="section-heading">Sistema y Tirada</div>
 
                 <div class="roller-inputs">
-                    <div class="inputs-row-2">
-                        <div class="input-group">
-                            <label for="diceCount">Cantidad:</label>
-                            <input type="number" id="diceCount" min="1" max="50" value="1">
+                    <div class="input-group">
+                        <label for="systemSelect">Sistema de Juego:</label>
+                        <select id="systemSelect" onchange="cambiarSistema()">
+                            <option value="generic">Genérico / Dados Libres</option>
+                            <option value="d20_asc">D20 Ascendente (estilo D&amp;D / Pathfinder)</option>
+                            <option value="dragonbane">D20 al Revés / Roll-under (Dragonbane)</option>
+                            <option value="brp">BRP (Call of Cthulhu / Aquelarre)</option>
+                            <option value="hitos">HITOS (3d10 → dado del medio)</option>
+                            <option value="savage">Savage Worlds (Rasgo + Comodín explosivos)</option>
+                            <option value="yze">Year Zero Engine (Vaesen / Nd6)</option>
+                            <option value="2d20">2d20 (Modiphius: Dune / Conan / Star Trek)</option>
+                        </select>
+                    </div>
+
+                    <div id="systemRuleBanner" class="system-rule-banner"></div>
+
+                    <!-- 1. GENÉRICO / DADOS LIBRES -->
+                    <div id="block-generic" class="system-block">
+                        <div class="dice-type-grid" id="genericDiceGrid">
+                            <button type="button" class="dice-type-btn" data-sides="4" onclick="seleccionarDadoGenerico(4)">d4</button>
+                            <button type="button" class="dice-type-btn active" data-sides="6" onclick="seleccionarDadoGenerico(6)">d6</button>
+                            <button type="button" class="dice-type-btn" data-sides="8" onclick="seleccionarDadoGenerico(8)">d8</button>
+                            <button type="button" class="dice-type-btn" data-sides="10" onclick="seleccionarDadoGenerico(10)">d10</button>
+                            <button type="button" class="dice-type-btn" data-sides="12" onclick="seleccionarDadoGenerico(12)">d12</button>
+                            <button type="button" class="dice-type-btn" data-sides="20" onclick="seleccionarDadoGenerico(20)">d20</button>
+                            <button type="button" class="dice-type-btn" data-sides="100" onclick="seleccionarDadoGenerico(100)">d100</button>
                         </div>
-                        <div class="input-group">
-                            <label for="diceModifier">Modificador (+/-):</label>
-                            <input type="number" id="diceModifier" min="-100" max="100" value="0">
+                        <div class="inputs-row-3" style="margin-bottom: 10px;">
+                            <div class="input-group">
+                                <label for="genCount">Cantidad:</label>
+                                <input type="number" id="genCount" min="1" max="50" value="2">
+                            </div>
+                            <div class="input-group">
+                                <label for="genMod">Modificador:</label>
+                                <input type="number" id="genMod" min="-100" max="100" value="0">
+                            </div>
+                            <div class="input-group">
+                                <label for="genTarget">Objetivo (≥):</label>
+                                <input type="number" id="genTarget" min="1" max="500" placeholder="Opcional">
+                            </div>
+                        </div>
+                        <div class="quick-chips">
+                            <button type="button" class="preset-chip" onclick="aplicarPresetGenerico(6, 2, 0, 8, 'Ratas en las Paredes')">2d6 ≥ 8 (Ratas)</button>
+                            <button type="button" class="preset-chip" onclick="aplicarPresetGenerico(6, 3, 0, '', '')">3d6</button>
+                            <button type="button" class="preset-chip" onclick="aplicarPresetGenerico(100, 1, 0, '', '')">1d100</button>
                         </div>
                     </div>
 
-                    <div class="inputs-row-2">
+                    <!-- 2. D20 ASCENDENTE -->
+                    <div id="block-d20_asc" class="system-block hidden-block">
+                        <div class="inputs-row-2" style="margin-bottom: 10px;">
+                            <div class="input-group">
+                                <label for="d20AscCount">Dados (d20):</label>
+                                <input type="number" id="d20AscCount" min="1" max="20" value="1">
+                            </div>
+                            <div class="input-group">
+                                <label for="d20AscMod">Modificador (+/-):</label>
+                                <input type="number" id="d20AscMod" min="-50" max="50" value="0">
+                            </div>
+                        </div>
+                        <div class="inputs-row-2">
+                            <div class="input-group">
+                                <label for="d20AscAdv">Ventaja / Desventaja:</label>
+                                <select id="d20AscAdv">
+                                    <option value="none">Normal (1d20)</option>
+                                    <option value="advantage">Ventaja (Mayor de 2d20)</option>
+                                    <option value="disadvantage">Desventaja (Menor de 2d20)</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label for="d20AscTarget">CD / CA Objetivo (≥):</label>
+                                <input type="number" id="d20AscTarget" min="1" max="100" placeholder="Opcional">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 3. DRAGONBANE (D20 AL REVÉS) -->
+                    <div id="block-dragonbane" class="system-block hidden-block">
+                        <div class="inputs-row-2">
+                            <div class="input-group">
+                                <label for="dbAdv">Bono / Perdición:</label>
+                                <select id="dbAdv">
+                                    <option value="none">Normal (1d20)</option>
+                                    <option value="advantage">Bono (Menor de 2d20)</option>
+                                    <option value="disadvantage">Perdición (Mayor de 2d20)</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label for="dbTarget">Nivel / Objetivo (≤):</label>
+                                <input type="number" id="dbTarget" min="1" max="20" placeholder="Ej. 14">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 4. BRP -->
+                    <div id="block-brp" class="system-block hidden-block">
+                        <div class="inputs-row-2" style="margin-bottom: 10px;">
+                            <div class="input-group">
+                                <label for="brpSkill">% Habilidad Base:</label>
+                                <input type="number" id="brpSkill" min="1" max="200" value="50">
+                            </div>
+                            <div class="input-group">
+                                <label for="brpMod">Ajuste (%):</label>
+                                <input type="number" id="brpMod" min="-100" max="100" value="0">
+                            </div>
+                        </div>
+                        <div class="quick-chips" style="margin-bottom: 10px;">
+                            <button type="button" class="preset-chip" onclick="setBrpMod(-40)">-40%</button>
+                            <button type="button" class="preset-chip" onclick="setBrpMod(-20)">-20%</button>
+                            <button type="button" class="preset-chip" onclick="setBrpMod(0)">0%</button>
+                            <button type="button" class="preset-chip" onclick="setBrpMod(20)">+20%</button>
+                            <button type="button" class="preset-chip" onclick="setBrpMod(40)">+40%</button>
+                        </div>
                         <div class="input-group">
-                            <label for="rollMode">Modo de tirada:</label>
-                            <select id="rollMode">
-                                <option value="normal">Normal (Suma)</option>
-                                <option value="advantage">Ventaja (Mejor de 2)</option>
-                                <option value="disadvantage">Desventaja (Peor de 2)</option>
+                            <label for="brpTensAdv">Dado extra de decenas:</label>
+                            <select id="brpTensAdv">
+                                <option value="none">Normal (1d100)</option>
+                                <option value="advantage">Dado de Bono (Decena menor)</option>
+                                <option value="disadvantage">Dado de Penalización (Decena mayor)</option>
                             </select>
                         </div>
+                    </div>
+
+                    <!-- 5. HITOS (3d10 -> DEL MEDIO) -->
+                    <div id="block-hitos" class="system-block hidden-block">
+                        <div class="inputs-row-3" style="margin-bottom: 10px;">
+                            <div class="input-group">
+                                <label for="hitosAttr">Atributo:</label>
+                                <input type="number" id="hitosAttr" min="-20" max="30" value="0">
+                            </div>
+                            <div class="input-group">
+                                <label for="hitosSkill">Habilidad:</label>
+                                <input type="number" id="hitosSkill" min="-20" max="30" value="0">
+                            </div>
+                            <div class="input-group">
+                                <label for="hitosMod">Modificador:</label>
+                                <input type="number" id="hitosMod" min="-50" max="50" value="0">
+                            </div>
+                        </div>
                         <div class="input-group">
-                            <label for="brpTarget">Objetivo BRP %:</label>
-                            <input type="number" id="brpTarget" min="1" max="100" placeholder="Opcional">
+                            <label for="hitosDiff">Dificultad (Objetivo ≥):</label>
+                            <input type="number" id="hitosDiff" min="1" max="100" placeholder="Opcional">
                         </div>
                     </div>
 
+                    <!-- 6. SAVAGE WORLDS -->
+                    <div id="block-savage" class="system-block hidden-block">
+                        <label style="font-size: 0.7rem; font-weight: 600; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.4px; display: block; margin-bottom: 5px;">Dado de Rasgo:</label>
+                        <div class="dice-type-grid cols-5" id="savageDieGrid">
+                            <button type="button" class="dice-type-btn" data-sides="4" onclick="seleccionarDadoSavage(4)">d4</button>
+                            <button type="button" class="dice-type-btn active" data-sides="6" onclick="seleccionarDadoSavage(6)">d6</button>
+                            <button type="button" class="dice-type-btn" data-sides="8" onclick="seleccionarDadoSavage(8)">d8</button>
+                            <button type="button" class="dice-type-btn" data-sides="10" onclick="seleccionarDadoSavage(10)">d10</button>
+                            <button type="button" class="dice-type-btn" data-sides="12" onclick="seleccionarDadoSavage(12)">d12</button>
+                        </div>
+                        <div class="inputs-row-3">
+                            <div class="input-group">
+                                <label for="swWildDie">Dado Comodín:</label>
+                                <select id="swWildDie">
+                                    <option value="true">Sí (d6 Comodín)</option>
+                                    <option value="false">No (Extra)</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label for="swMod">Modificador:</label>
+                                <input type="number" id="swMod" min="-20" max="20" value="0">
+                            </div>
+                            <div class="input-group">
+                                <label for="swTarget">Objetivo (NO):</label>
+                                <input type="number" id="swTarget" min="2" max="50" value="4">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 7. YEAR ZERO ENGINE (VAESEN) -->
+                    <div id="block-yze" class="system-block hidden-block">
+                        <div class="inputs-row-2">
+                            <div class="input-group">
+                                <label for="yzePool">Reserva de dados (Nd6):</label>
+                                <input type="number" id="yzePool" min="1" max="30" value="4">
+                            </div>
+                            <div class="input-group">
+                                <label for="yzeStressLock">Bloquear 1s al Forzar:</label>
+                                <select id="yzeStressLock">
+                                    <option value="true">Sí (estrés / bloqueados)</option>
+                                    <option value="false">No (solo conservar 6s)</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 8. 2D20 (MODIPHIUS) -->
+                    <div id="block-2d20" class="system-block hidden-block">
+                        <div class="inputs-row-3">
+                            <div class="input-group">
+                                <label for="m2d20Pool">Dados (Nd20):</label>
+                                <select id="m2d20Pool">
+                                    <option value="2" selected>2d20</option>
+                                    <option value="3">3d20</option>
+                                    <option value="4">4d20</option>
+                                    <option value="5">5d20</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label for="m2d20Target">Objetivo (≤):</label>
+                                <input type="number" id="m2d20Target" min="1" max="20" value="12">
+                            </div>
+                            <div class="input-group">
+                                <label for="m2d20Crit">Crítico (≤):</label>
+                                <input type="number" id="m2d20Crit" min="1" max="20" value="1">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Etiqueta común -->
                     <div class="input-group">
-                        <label for="rollLabel">Etiqueta de tirada (Opcional):</label>
-                        <input type="text" id="rollLabel" maxlength="60" placeholder="Ej. Percepción, Ataque, Buscar...">
+                        <label for="rollLabel">Etiqueta / Acción (Opcional):</label>
+                        <input type="text" id="rollLabel" maxlength="60" placeholder="Ej. Ataque, Investigar, Esquivar...">
                     </div>
 
-                    <div class="quick-presets">
-                        <button type="button" class="preset-chip" onclick="aplicarPreset(20, 1, 0, 'normal', '')">1d20</button>
-                        <button type="button" class="preset-chip" onclick="aplicarPreset(6, 2, 0, 'normal', '')">2d6</button>
-                        <button type="button" class="preset-chip" onclick="aplicarPreset(8, 1, 3, 'normal', '')">1d8+3</button>
-                        <button type="button" class="preset-chip" onclick="aplicarPreset(100, 1, 0, 'normal', '50')">1d100 (BRP 50%)</button>
-                    </div>
+                    <button id="rollButton" onclick="lanzarTiradaSistema()">Lanzar Dados</button>
+                </div>
 
-                    <button id="rollButton" onclick="lanzarDadosRol()">Lanzar Dados</button>
+                <!-- Barra de dado suelto rápido para daño / tiradas auxiliares -->
+                <div class="quick-damage-bar">
+                    <span class="quick-damage-label">Dado suelto rápido (daño / auxiliar):</span>
+                    <div class="quick-damage-btns">
+                        <button type="button" class="quick-die-btn" onclick="lanzarDadoRapido(4)">1d4</button>
+                        <button type="button" class="quick-die-btn" onclick="lanzarDadoRapido(6)">1d6</button>
+                        <button type="button" class="quick-die-btn" onclick="lanzarDadoRapido(8)">1d8</button>
+                        <button type="button" class="quick-die-btn" onclick="lanzarDadoRapido(10)">1d10</button>
+                        <button type="button" class="quick-die-btn" onclick="lanzarDadoRapido(12)">1d12</button>
+                        <button type="button" class="quick-die-btn" onclick="lanzarDadoRapido(20)">1d20</button>
+                    </div>
                 </div>
 
                 <div id="rollerResults" class="roller-results" style="display: none;">
@@ -992,11 +1228,13 @@
             </div>
 
             <div class="info-card">
-                <div class="section-heading">Guía Rápida</div>
+                <div class="section-heading">Resumen de Mecánicas</div>
                 <div class="info-list">
-                    <div><strong>Dados disponibles:</strong> d4, d6, d8, d10, d12, d20 y d100 (rango 1–100 para <strong>BRP</strong>).</div>
-                    <div><strong>Objetivo BRP %:</strong> Si indicas un porcentaje (ej. <code>55</code>), comprueba si <code>1d100</code> es menor o igual al objetivo y señala crítico (<code>01</code>) o pifia (<code>100</code>).</div>
-                    <div><strong>Ventaja / Desventaja:</strong> Con cantidad <code>1</code>, lanza dos dados y conserva el mayor o el menor.</div>
+                    <div><strong>Genérico:</strong> Cualquier poliedro <code>d4–d100</code> con suma, modificador y objetivo opcional (incluye acceso rápido <code>2d6 ≥ 8</code> para <em>Ratas en las Paredes</em>).</div>
+                    <div><strong>HITOS:</strong> Tira <code>3d10</code>, elige el dado <strong>intermedio</strong> y suma Atributo + Habilidad + Modificador.</div>
+                    <div><strong>Savage Worlds:</strong> Rasgo + Comodín <code>d6</code> con dados que <strong>explotan</strong> al sacar su máximo; cada 4 puntos sobre el objetivo suma un <strong>Aumento</strong>.</div>
+                    <div><strong>BRP / Dragonbane:</strong> Tirada por debajo (<code>≤</code>). BRP incluye ajustes rápidos de <code>±20%</code>/<code>±40%</code> y grados Normal, Difícil y Extremo.</div>
+                    <div><strong>YZE y 2d20:</strong> Conteo de éxitos por dado (con botón <strong>⚡ Push</strong> en YZE y críticos de 2 éxitos en 2d20).</div>
                 </div>
             </div>
         </div>
@@ -1067,8 +1305,8 @@
     const app = initializeApp(firebaseConfig);
     const db = getDatabase(app);
 
-    const DADOS_PERMITIDOS = [4, 6, 8, 10, 12, 20, 100];
-    let dadoSeleccionado = 20;
+    let dadoGenerico = 6;
+    let dadoSavage = 6;
 
     const urlParams = new URLSearchParams(window.location.search);
     const salaUrl = urlParams.get('sala') ? urlParams.get('sala').toLowerCase().trim() : '';
@@ -1091,11 +1329,9 @@
         document.getElementById('roomInput').value = currentRoom;
         document.getElementById('roomTitle').textContent = `Sala: ${currentRoom}`;
 
-        // Actualizar URL sin recargar página
         const nuevaUrl = `lanzadordados.html?sala=${encodeURIComponent(currentRoom)}`;
         window.history.replaceState({}, '', nuevaUrl);
 
-        // Desconectar listener anterior si existía
         if (activeRoomRef) {
             off(activeRoomRef);
         }
@@ -1107,7 +1343,6 @@
         });
     }
 
-    // Inicializar valores del popup
     if (sessionStorage.getItem('viernes_rol_user')) {
         modalUserInput.value = sessionStorage.getItem('viernes_rol_user');
     }
@@ -1126,7 +1361,6 @@
         conectarSala('usuario_anonimo', roomVal);
     };
 
-    // Permitir pulsar Enter dentro del popup
     [modalUserInput, modalRoomInput].forEach(input => {
         input.addEventListener('keydown', (e) => {
             if (e.key === 'Enter') {
@@ -1190,6 +1424,7 @@
 
     window.addEventListener('DOMContentLoaded', () => {
         initTheme();
+        cambiarSistema();
         modalUserInput.focus();
         window.addEventListener('scroll', () => {
             const btn = document.getElementById('scrollTopBtn');
@@ -1205,20 +1440,49 @@
         window.scrollTo({ top: 0, behavior: 'smooth' });
     };
 
-    window.seleccionarDado = function(caras) {
-        if (!DADOS_PERMITIDOS.includes(caras)) return;
-        dadoSeleccionado = caras;
-        document.querySelectorAll('.dice-type-btn').forEach(btn => {
+    window.seleccionarDadoGenerico = function(caras) {
+        dadoGenerico = caras;
+        document.querySelectorAll('#genericDiceGrid .dice-type-btn').forEach(btn => {
             btn.classList.toggle('active', parseInt(btn.dataset.sides, 10) === caras);
         });
     };
 
-    window.aplicarPreset = function(caras, cantidad, mod, mode, brp) {
-        seleccionarDado(caras);
-        document.getElementById('diceCount').value = cantidad;
-        document.getElementById('diceModifier').value = mod;
-        document.getElementById('rollMode').value = mode;
-        document.getElementById('brpTarget').value = brp;
+    window.aplicarPresetGenerico = function(caras, cantidad, mod, target, etiqueta) {
+        seleccionarDadoGenerico(caras);
+        document.getElementById('genCount').value = cantidad;
+        document.getElementById('genMod').value = mod;
+        document.getElementById('genTarget').value = target;
+        if (etiqueta) document.getElementById('rollLabel').value = etiqueta;
+    };
+
+    window.seleccionarDadoSavage = function(caras) {
+        dadoSavage = caras;
+        document.querySelectorAll('#savageDieGrid .dice-type-btn').forEach(btn => {
+            btn.classList.toggle('active', parseInt(btn.dataset.sides, 10) === caras);
+        });
+    };
+
+    window.setBrpMod = function(val) {
+        document.getElementById('brpMod').value = val;
+    };
+
+    const SYSTEM_DESCRIPTIONS = {
+        generic: '<strong>Genérico:</strong> Tira cualquier dado o reserva y suma modificadores. Incluye atajo <code>2d6 ≥ 8</code> para <em>Ratas en las Paredes</em>.',
+        d20_asc: '<strong>D20 Ascendente:</strong> 1d20 + mod vs CD (<code>≥</code>). Ventaja = mayor de 2d20; Desventaja = menor. 20 nat = crítico, 1 nat = pifia.',
+        dragonbane: '<strong>Dragonbane:</strong> 1d20 vs objetivo (<code>≤</code>). <code>1</code> = Dragón (crítico), <code>20</code> = Demonio (pifia). Bono = menor; Perdición = mayor.',
+        brp: '<strong>BRP:</strong> 1d100 vs % habilidad efectiva (<code>≤</code>). Normal, Difícil (<code>≤ hab/2</code>) y Extremo (<code>≤ hab/5</code>).',
+        hitos: '<strong>HITOS:</strong> Tira <code>3d10</code>, toma el valor <strong>del medio</strong> y suma Atributo + Habilidad + Modificador vs Dificultad (<code>≥</code>).',
+        savage: '<strong>Savage Worlds:</strong> Dado de Rasgo + Comodín (d6) con <strong>explosión</strong> al sacar el máximo. Toma el mayor + mod vs Objetivo (4) y calcula Aumentos.',
+        yze: '<strong>Year Zero Engine:</strong> Reserva de Nd6; cada <code>6</code> = 1 éxito (extras = proezas). Usa <strong>⚡ Push</strong> en la sala para forzar los dados restantes.',
+        '2d20': '<strong>2d20 (Modiphius):</strong> Tira Nd20 vs Objetivo (<code>≤</code>). Cada dado <code>≤ Crítico</code> da 2 éxitos; un <code>20</code> natural es complicación.'
+    };
+
+    window.cambiarSistema = function() {
+        const sys = document.getElementById('systemSelect').value;
+        document.getElementById('systemRuleBanner').innerHTML = SYSTEM_DESCRIPTIONS[sys] || '';
+        document.querySelectorAll('.system-block').forEach(el => el.classList.add('hidden-block'));
+        const activeBlock = document.getElementById(`block-${sys}`);
+        if (activeBlock) activeBlock.classList.remove('hidden-block');
     };
 
     function tirarDadoUnico(caras) {
@@ -1232,83 +1496,393 @@
         return (valor % caras) + 1;
     }
 
-    function calcularResultadoTirada(config) {
-        const { sides, count, modifier, mode, brpTarget, label } = config;
-        let rolls = [];
-
-        if ((mode === 'advantage' || mode === 'disadvantage') && count === 1) {
-            const r1 = tirarDadoUnico(sides);
-            const r2 = tirarDadoUnico(sides);
-            const chosenIndex = mode === 'advantage' ? (r1 >= r2 ? 0 : 1) : (r1 <= r2 ? 0 : 1);
-
-            rolls = [
-                { val: r1, dropped: chosenIndex !== 0 },
-                { val: r2, dropped: chosenIndex !== 1 }
-            ];
-        } else {
-            for (let i = 0; i < count; i++) {
-                rolls.push({ val: tirarDadoUnico(sides), dropped: false });
-            }
-        }
-
-        const activeRolls = rolls.filter(r => !r.dropped).map(r => r.val);
-        const sumActive = activeRolls.reduce((acc, n) => acc + n, 0);
-        const total = sumActive + modifier;
-
-        const modTexto = modifier > 0 ? `+${modifier}` : (modifier < 0 ? `${modifier}` : '');
-        const modeTag = (mode === 'advantage' && count === 1) ? ' [Ventaja]' :
-                        (mode === 'disadvantage' && count === 1) ? ' [Desventaja]' : '';
-        const exprTexto = `${count}d${sides}${modTexto}${modeTag}${label ? ` — ${label}` : ''}`;
-
-        let resumenHTML = `<strong>Total: ${total}</strong> <span style="color: var(--text-secondary);">(${activeRolls.join(' + ')}${modTexto})</span>`;
-
-        if (sides === 100 && brpTarget && brpTarget > 0) {
-            const roll100 = activeRolls[0];
-            if (roll100 <= brpTarget) {
-                resumenHTML += `<br><span style="color: var(--accent); font-weight: bold;">✔ Éxito BRP (${roll100} ≤ ${brpTarget}%)</span>`;
-            } else {
-                resumenHTML += `<br><span style="color: #c96a65; font-weight: bold;">✘ Fallo BRP (${roll100} &gt; ${brpTarget}%)</span>`;
-            }
-            if (roll100 === 1) {
-                resumenHTML += ` <strong style="color: var(--accent);">★ Crítico (01)</strong>`;
-            } else if (roll100 === 100) {
-                resumenHTML += ` <strong style="color: #c96a65;">✖ Pifia (100)</strong>`;
-            }
-        }
-
-        return {
-            sides,
-            count,
-            modifier,
-            mode,
-            brpTarget: brpTarget || 0,
-            label: label || '',
-            exprTexto,
-            rolls,
-            total,
-            resumenHTML
-        };
+    function tirarDadoExplosivo(caras) {
+        let total = 0;
+        let tiradas = [];
+        let actual = 0;
+        let guard = 0;
+        do {
+            actual = tirarDadoUnico(caras);
+            tiradas.push(actual);
+            total += actual;
+            guard++;
+        } while (actual === caras && guard < 20);
+        return { total, tiradas };
     }
 
-    function renderDadosVisuales(rolls, sides, containerEl, mini = false) {
+    function tirarDecena() {
+        return (tirarDadoUnico(10) - 1) * 10;
+    }
+
+    function tirarUnidad() {
+        return tirarDadoUnico(10) - 1;
+    }
+
+    function construirPorcentajeBRP(tens, units) {
+        const raw = tens + units;
+        return raw === 0 ? 100 : raw;
+    }
+
+    function calcularResultadoSistema(payload) {
+        const system = payload.system || 'generic';
+        const label = (payload.label || '').trim();
+        const etiquetaSuffix = label ? ` — ${label}` : '';
+
+        // 1. GENÉRICO / DADOS LIBRES
+        if (system === 'generic') {
+            const sides = payload.sides || 6;
+            const count = Math.min(50, Math.max(1, parseInt(payload.count, 10) || 1));
+            const mod = Math.min(100, Math.max(-100, parseInt(payload.modifier, 10) || 0));
+            const target = parseInt(payload.targetValue, 10) || 0;
+
+            let rolls = [];
+            for (let i = 0; i < count; i++) {
+                const v = tirarDadoUnico(sides);
+                rolls.push({
+                    val: v,
+                    tag: `d${sides}`,
+                    state: v === sides ? 'max' : (v === 1 ? 'min' : 'normal')
+                });
+            }
+
+            const sum = rolls.reduce((a, b) => a + b.val, 0);
+            const total = sum + mod;
+            const modStr = mod > 0 ? `+${mod}` : (mod < 0 ? `${mod}` : '');
+            const exprTexto = `${count}d${sides}${modStr}${etiquetaSuffix}`;
+
+            let resumenHTML = `<strong>Total: ${total}</strong> <span style="color: var(--text-secondary);">(${rolls.map(r => r.val).join(' + ')}${modStr})</span>`;
+            if (sides === 6 && count === 2) {
+                if (rolls[0].val === 6 && rolls[1].val === 6) resumenHTML += ` <strong style="color: var(--accent);">★ Doble 6 (Crítico)</strong>`;
+                else if (rolls[0].val === 1 && rolls[1].val === 1) resumenHTML += ` <strong style="color: #c96a65;">✖ Doble 1 (Pifia)</strong>`;
+            }
+            if (target > 0) {
+                resumenHTML += total >= target
+                    ? `<br><span style="color: var(--accent); font-weight: bold;">✔ Éxito (${total} ≥ ${target})</span>`
+                    : `<br><span style="color: #c96a65; font-weight: bold;">✘ Fallo (${total} &lt; ${target})</span>`;
+            }
+
+            return { system, sides, count, modifier: mod, targetValue: target, label, exprTexto, rolls, resumenHTML, canPush: false };
+        }
+
+        // 2. D20 ASCENDENTE
+        if (system === 'd20_asc') {
+            const count = Math.min(20, Math.max(1, parseInt(payload.count, 10) || 1));
+            const mod = Math.min(50, Math.max(-50, parseInt(payload.modifier, 10) || 0));
+            const advMode = payload.advMode || 'none';
+            const cd = parseInt(payload.targetValue, 10) || 0;
+
+            let rolls = [];
+            if ((advMode === 'advantage' || advMode === 'disadvantage') && count === 1) {
+                const r1 = tirarDadoUnico(20);
+                const r2 = tirarDadoUnico(20);
+                const keepIdx = advMode === 'advantage' ? (r1 >= r2 ? 0 : 1) : (r1 <= r2 ? 0 : 1);
+                rolls = [
+                    { val: r1, tag: 'd20', state: keepIdx === 0 ? (r1 === 20 ? 'max' : (r1 === 1 ? 'min' : 'normal')) : 'dropped' },
+                    { val: r2, tag: 'd20', state: keepIdx === 1 ? (r2 === 20 ? 'max' : (r2 === 1 ? 'min' : 'normal')) : 'dropped' }
+                ];
+            } else {
+                for (let i = 0; i < count; i++) {
+                    const v = tirarDadoUnico(20);
+                    rolls.push({ val: v, tag: 'd20', state: v === 20 ? 'max' : (v === 1 ? 'min' : 'normal') });
+                }
+            }
+
+            const kept = rolls.filter(r => r.state !== 'dropped').map(r => r.val);
+            const total = kept.reduce((a, b) => a + b, 0) + mod;
+            const modStr = mod > 0 ? `+${mod}` : (mod < 0 ? `${mod}` : '');
+            const modeStr = (advMode === 'advantage' && count === 1) ? ' [Ventaja]' :
+                            (advMode === 'disadvantage' && count === 1) ? ' [Desventaja]' : '';
+            const exprTexto = `${count}d20${modStr}${modeStr}${etiquetaSuffix}`;
+
+            let resumenHTML = `<strong>Total: ${total}</strong> <span style="color: var(--text-secondary);">(${kept.join(' + ')}${modStr})</span>`;
+            if (count === 1) {
+                if (kept[0] === 20) resumenHTML += ` <strong style="color: var(--accent);">★ Crítico Natural (20)</strong>`;
+                else if (kept[0] === 1) resumenHTML += ` <strong style="color: #c96a65;">✖ Pifia Natural (1)</strong>`;
+            }
+            if (cd > 0) {
+                resumenHTML += total >= cd
+                    ? `<br><span style="color: var(--accent); font-weight: bold;">✔ Éxito (${total} ≥ CD ${cd})</span>`
+                    : `<br><span style="color: #c96a65; font-weight: bold;">✘ Fallo (${total} &lt; CD ${cd})</span>`;
+            }
+
+            return { system, sides: 20, count, modifier: mod, advMode, targetValue: cd, label, exprTexto, rolls, resumenHTML, canPush: false };
+        }
+
+        // 3. DRAGONBANE (D20 AL REVÉS)
+        if (system === 'dragonbane') {
+            const advMode = payload.advMode || 'none';
+            const target = parseInt(payload.targetValue, 10) || 0;
+
+            let rolls = [];
+            if (advMode === 'advantage' || advMode === 'disadvantage') {
+                const r1 = tirarDadoUnico(20);
+                const r2 = tirarDadoUnico(20);
+                const keepIdx = advMode === 'advantage' ? (r1 <= r2 ? 0 : 1) : (r1 >= r2 ? 0 : 1);
+                rolls = [
+                    { val: r1, tag: 'd20', state: keepIdx === 0 ? (r1 === 1 ? 'max' : (r1 === 20 ? 'min' : 'normal')) : 'dropped' },
+                    { val: r2, tag: 'd20', state: keepIdx === 1 ? (r2 === 1 ? 'max' : (r2 === 20 ? 'min' : 'normal')) : 'dropped' }
+                ];
+            } else {
+                const v = tirarDadoUnico(20);
+                rolls = [{ val: v, tag: 'd20', state: v === 1 ? 'max' : (v === 20 ? 'min' : 'normal') }];
+            }
+
+            const chosen = rolls.find(r => r.state !== 'dropped').val;
+            const modeStr = advMode === 'advantage' ? ' [Bono: menor]' :
+                            advMode === 'disadvantage' ? ' [Perdición: mayor]' : '';
+            const exprTexto = `Dragonbane 1d20${modeStr}${etiquetaSuffix}`;
+
+            let resumenHTML = `<strong>Resultado: ${chosen}</strong>`;
+            if (chosen === 1) resumenHTML += ` <strong style="color: var(--accent);">🐉 ¡Dragón! (Crítico)</strong>`;
+            else if (chosen === 20) resumenHTML += ` <strong style="color: #c96a65;">👹 ¡Demonio! (Pifia)</strong>`;
+
+            if (target > 0) {
+                resumenHTML += chosen <= target
+                    ? `<br><span style="color: var(--accent); font-weight: bold;">✔ Éxito (${chosen} ≤ ${target})</span>`
+                    : `<br><span style="color: #c96a65; font-weight: bold;">✘ Fallo (${chosen} &gt; ${target})</span>`;
+            }
+
+            return { system, sides: 20, count: 1, advMode, targetValue: target, label, exprTexto, rolls, resumenHTML, canPush: false };
+        }
+
+        // 4. BRP
+        if (system === 'brp') {
+            const baseSkill = parseInt(payload.brpSkill, 10) || 0;
+            const modPct = parseInt(payload.brpMod, 10) || 0;
+            const effectiveSkill = Math.max(1, baseSkill + modPct);
+            const advMode = payload.advMode || 'none';
+            const units = tirarUnidad();
+
+            let tensRolls = [];
+            if (advMode === 'advantage' || advMode === 'disadvantage') {
+                const t1 = tirarDecena();
+                const t2 = tirarDecena();
+                const keepIdx = advMode === 'advantage' ? (t1 <= t2 ? 0 : 1) : (t1 >= t2 ? 0 : 1);
+                tensRolls = [
+                    { val: String(t1).padStart(2, '0'), numVal: t1, tag: 'dec', state: keepIdx === 0 ? 'normal' : 'dropped' },
+                    { val: String(t2).padStart(2, '0'), numVal: t2, tag: 'dec', state: keepIdx === 1 ? 'normal' : 'dropped' }
+                ];
+            } else {
+                const t1 = tirarDecena();
+                tensRolls = [{ val: String(t1).padStart(2, '0'), numVal: t1, tag: 'dec', state: 'normal' }];
+            }
+
+            const chosenTens = tensRolls.find(t => t.state !== 'dropped').numVal;
+            const finalRoll = construirPorcentajeBRP(chosenTens, units);
+            const rolls = [
+                ...tensRolls,
+                { val: units, tag: 'und', state: finalRoll === 1 ? 'max' : (finalRoll === 100 ? 'min' : 'normal') }
+            ];
+
+            const modStr = modPct > 0 ? ` +${modPct}%` : (modPct < 0 ? ` ${modPct}%` : '');
+            const modeStr = advMode === 'advantage' ? ' [Bono]' :
+                            advMode === 'disadvantage' ? ' [Penalización]' : '';
+            const exprTexto = `BRP 1d100 vs ${effectiveSkill}%${modStr ? ` (base ${baseSkill}%${modStr})` : ''}${modeStr}${etiquetaSuffix}`;
+
+            const displayRoll = finalRoll === 100 ? '100' : String(finalRoll).padStart(2, '0');
+            let resumenHTML = `<strong>Tirada BRP: ${displayRoll}%</strong> <span style="color: var(--text-secondary);">(objetivo efectivo: ${effectiveSkill}%)</span>`;
+
+            if (finalRoll === 1) resumenHTML += ` <strong style="color: var(--accent);">★ Crítico (01)</strong>`;
+            else if (finalRoll === 100) resumenHTML += ` <strong style="color: #c96a65;">✖ Pifia (100)</strong>`;
+
+            const hard = Math.floor(effectiveSkill / 2);
+            const extreme = Math.floor(effectiveSkill / 5);
+            if (finalRoll <= extreme) {
+                resumenHTML += `<br><span style="color: var(--accent); font-weight: bold;">✔ Éxito Extremo (≤ ${extreme}%)</span>`;
+            } else if (finalRoll <= hard) {
+                resumenHTML += `<br><span style="color: var(--accent); font-weight: bold;">✔ Éxito Difícil (≤ ${hard}%)</span>`;
+            } else if (finalRoll <= effectiveSkill) {
+                resumenHTML += `<br><span style="color: var(--accent); font-weight: bold;">✔ Éxito Normal (≤ ${effectiveSkill}%)</span>`;
+            } else {
+                resumenHTML += `<br><span style="color: #c96a65; font-weight: bold;">✘ Fallo (&gt; ${effectiveSkill}%)</span>`;
+            }
+
+            return { system, sides: 100, brpSkill: baseSkill, brpMod: modPct, advMode, label, exprTexto, rolls, resumenHTML, canPush: false };
+        }
+
+        // 5. HITOS (3d10 -> DEL MEDIO)
+        if (system === 'hitos') {
+            const attr = parseInt(payload.hitosAttr, 10) || 0;
+            const skill = parseInt(payload.hitosSkill, 10) || 0;
+            const mod = parseInt(payload.hitosMod, 10) || 0;
+            const diff = parseInt(payload.hitosDiff, 10) || 0;
+
+            const raw3 = [tirarDadoUnico(10), tirarDadoUnico(10), tirarDadoUnico(10)];
+            const indexed = raw3.map((val, idx) => ({ val, idx })).sort((a, b) => a.val - b.val);
+            const middleIdx = indexed[1].idx;
+            const middleVal = indexed[1].val;
+
+            const rolls = raw3.map((val, idx) => ({
+                val,
+                tag: idx === middleIdx ? 'medio' : 'desc',
+                state: idx === middleIdx ? (val === 10 ? 'max' : (val === 1 ? 'min' : 'normal')) : 'dropped'
+            }));
+
+            const bonusTotal = attr + skill + mod;
+            const total = middleVal + bonusTotal;
+            const bonusStr = bonusTotal >= 0 ? `+${bonusTotal}` : `${bonusTotal}`;
+            const exprTexto = `HITOS 3d10${bonusStr} (Atr ${attr} / Hab ${skill} / Mod ${mod})${etiquetaSuffix}`;
+
+            let resumenHTML = `<strong>Total: ${total}</strong> <span style="color: var(--text-secondary);">(Dado medio: ${middleVal} ${bonusStr})</span>`;
+            if (diff > 0) {
+                resumenHTML += total >= diff
+                    ? `<br><span style="color: var(--accent); font-weight: bold;">✔ Supera Dificultad (${total} ≥ ${diff})</span>`
+                    : `<br><span style="color: #c96a65; font-weight: bold;">✘ No supera Dificultad (${total} &lt; ${diff})</span>`;
+            }
+
+            return { system, sides: 10, hitosAttr: attr, hitosSkill: skill, hitosMod: mod, hitosDiff: diff, label, exprTexto, rolls, resumenHTML, canPush: false };
+        }
+
+        // 6. SAVAGE WORLDS
+        if (system === 'savage') {
+            const traitSides = payload.savageSides || 6;
+            const hasWild = payload.swWildDie !== false && payload.swWildDie !== 'false';
+            const mod = parseInt(payload.swMod, 10) || 0;
+            const target = Math.max(2, parseInt(payload.swTarget, 10) || 4);
+
+            const traitRes = tirarDadoExplosivo(traitSides);
+            const wildRes = hasWild ? tirarDadoExplosivo(6) : null;
+
+            const isCritFail = hasWild && traitRes.tiradas[0] === 1 && wildRes.tiradas[0] === 1;
+            const chosenRaw = wildRes ? Math.max(traitRes.total, wildRes.total) : traitRes.total;
+            const chosenIndex = wildRes && wildRes.total > traitRes.total ? 1 : 0;
+
+            let rolls = [
+                {
+                    val: traitRes.tiradas.length > 1 ? `${traitRes.total}*` : traitRes.total,
+                    tag: `d${traitSides}`,
+                    state: chosenIndex === 0 ? (traitRes.tiradas.length > 1 ? 'max' : (traitRes.tiradas[0] === 1 ? 'min' : 'normal')) : 'dropped'
+                }
+            ];
+
+            if (wildRes) {
+                rolls.push({
+                    val: wildRes.tiradas.length > 1 ? `${wildRes.total}*` : wildRes.total,
+                    tag: 'com',
+                    state: chosenIndex === 1 ? (wildRes.tiradas.length > 1 ? 'max' : (wildRes.tiradas[0] === 1 ? 'min' : 'normal')) : 'dropped'
+                });
+            }
+
+            const total = chosenRaw + mod;
+            const modStr = mod > 0 ? `+${mod}` : (mod < 0 ? `${mod}` : '');
+            const exprTexto = `Savage Worlds d${traitSides}${hasWild ? '+d6' : ''}${modStr}${etiquetaSuffix}`;
+
+            let resumenHTML = `<strong>Resultado: ${total}</strong> <span style="color: var(--text-secondary);">(Rasgo d${traitSides}: [${traitRes.tiradas.join('+')}]${wildRes ? ` · Comodín d6: [${wildRes.tiradas.join('+')}]` : ''}${modStr})</span>`;
+
+            if (isCritFail) {
+                resumenHTML += `<br><strong style="color: #c96a65;">💀 ¡PIFIA! (Doble 1 natural)</strong>`;
+            } else if (total >= target) {
+                const raises = Math.floor((total - target) / 4);
+                resumenHTML += `<br><span style="color: var(--accent); font-weight: bold;">✔ Éxito (≥ ${target})</span>`;
+                if (raises > 0) {
+                    resumenHTML += ` · <strong style="color: var(--accent);">★ +${raises} ${raises === 1 ? 'Aumento' : 'Aumentos'}</strong>`;
+                }
+            } else {
+                resumenHTML += `<br><span style="color: #c96a65; font-weight: bold;">✘ Fallo (&lt; ${target})</span>`;
+            }
+
+            return { system, sides: traitSides, savageSides: traitSides, swWildDie: hasWild, swMod: mod, swTarget: target, label, exprTexto, rolls, resumenHTML, canPush: false };
+        }
+
+        // 7. YEAR ZERO ENGINE (VAESEN)
+        if (system === 'yze') {
+            const pool = Math.min(30, Math.max(1, parseInt(payload.yzePool, 10) || 1));
+            const lockOnesOnPush = payload.yzeStressLock !== false && payload.yzeStressLock !== 'false';
+            const isPush = Boolean(payload.isPush && Array.isArray(payload.previousRolls));
+
+            let rolls = [];
+            if (!isPush) {
+                for (let i = 0; i < pool; i++) {
+                    const v = tirarDadoUnico(6);
+                    rolls.push({ val: v, tag: 'd6', state: v === 6 ? 'max' : 'normal', locked: false });
+                }
+            } else {
+                rolls = payload.previousRolls.map(d => {
+                    if (d.val === 6) {
+                        return { val: 6, tag: 'd6', state: 'max', locked: true };
+                    }
+                    if (d.val === 1 && lockOnesOnPush) {
+                        return { val: 1, tag: 'bloq', state: 'min', locked: true };
+                    }
+                    const nv = tirarDadoUnico(6);
+                    return { val: nv, tag: 'd6', state: nv === 6 ? 'max' : 'normal', locked: false };
+                });
+            }
+
+            const sixes = rolls.filter(r => r.val === 6).length;
+            const ones = rolls.filter(r => r.val === 1).length;
+            const extraSuccesses = Math.max(0, sixes - 1);
+            const exprTexto = `YZE ${rolls.length}d6${isPush ? ' [PUSH]' : ''}${etiquetaSuffix}`;
+
+            let resumenHTML = '';
+            if (sixes >= 1) {
+                resumenHTML += `<strong style="color: var(--accent);">✔ Éxito (${sixes} ${sixes === 1 ? 'éxito' : 'éxitos'})</strong>`;
+                if (extraSuccesses > 0) {
+                    resumenHTML += ` · <span style="color: var(--accent); font-weight: 700;">+${extraSuccesses} ${extraSuccesses === 1 ? 'proeza/efecto' : 'proezas/efectos'}</span>`;
+                }
+            } else {
+                resumenHTML += `<strong style="color: #c96a65;">✘ Sin éxitos (0 seis)</strong>`;
+            }
+
+            if (ones > 0 && lockOnesOnPush && isPush) {
+                resumenHTML += `<br><span style="color: #c96a65; font-size: 0.78rem;">⚠ ${ones} dado(s) con 1 bloqueado(s) por Push</span>`;
+            }
+
+            return { system: 'yze', sides: 6, yzePool: rolls.length, yzeStressLock: lockOnesOnPush, isPush, canPush: !isPush, label, exprTexto, rolls, resumenHTML };
+        }
+
+        // 8. 2D20 (MODIPHIUS)
+        const pool = Math.min(5, Math.max(2, parseInt(payload.m2d20Pool, 10) || 2));
+        const target = Math.min(20, Math.max(1, parseInt(payload.m2d20Target, 10) || 12));
+        const critThreshold = Math.min(20, Math.max(1, parseInt(payload.m2d20Crit, 10) || 1));
+
+        let rolls = [];
+        let successes = 0;
+        let complications = 0;
+
+        for (let i = 0; i < pool; i++) {
+            const v = tirarDadoUnico(20);
+            let state = 'normal';
+            if (v <= critThreshold) {
+                successes += 2;
+                state = 'max';
+            } else if (v <= target) {
+                successes += 1;
+                state = 'max';
+            } else if (v === 20) {
+                complications += 1;
+                state = 'min';
+            }
+            rolls.push({ val: v, tag: 'd20', state });
+        }
+
+        const exprTexto = `2d20 (${pool}d20 vs ≤${target}, crít ≤${critThreshold})${etiquetaSuffix}`;
+        let resumenHTML = successes > 0
+            ? `<strong style="color: var(--accent);">✔ ${successes} ${successes === 1 ? 'Éxito' : 'Éxitos'}</strong>`
+            : `<strong style="color: #c96a65;">✘ 0 Éxitos</strong>`;
+
+        if (complications > 0) {
+            resumenHTML += ` · <strong style="color: #c96a65;">⚠ ${complications} ${complications === 1 ? 'Complicación' : 'Complicaciones'} (20)</strong>`;
+        }
+
+        return { system: '2d20', sides: 20, m2d20Pool: pool, m2d20Target: target, m2d20Crit: critThreshold, label, exprTexto, rolls, resumenHTML, canPush: false };
+    }
+
+    function renderDadosVisuales(rolls, system, containerEl, mini = false) {
         containerEl.innerHTML = '';
         rolls.forEach(d => {
             const box = document.createElement('div');
             box.className = mini ? 'chat-mini-die' : 'die-box';
 
-            if (d.dropped) {
-                box.classList.add('bg-dropped-dice');
-            } else if (d.val === sides) {
-                box.classList.add('bg-max-dice');
-            } else if (d.val === 1) {
-                box.classList.add('bg-min-dice');
-            } else {
-                box.classList.add('bg-normal-dice');
-            }
+            const state = d.state || (d.dropped ? 'dropped' : 'normal');
+            if (state === 'dropped') box.classList.add('bg-dropped-dice');
+            else if (state === 'max') box.classList.add('bg-max-dice');
+            else if (state === 'min') box.classList.add('bg-min-dice');
+            else box.classList.add('bg-normal-dice');
 
             if (mini) {
                 box.textContent = d.val;
-                box.title = `d${sides}: ${d.val}${d.dropped ? ' (descartado)' : ''}`;
+                box.title = `${d.tag || ''}: ${d.val}`;
             } else {
                 const valSpan = document.createElement('span');
                 valSpan.className = 'die-val';
@@ -1316,7 +1890,7 @@
 
                 const tagSpan = document.createElement('span');
                 tagSpan.className = 'die-tag';
-                tagSpan.textContent = d.dropped ? 'desc' : `d${sides}`;
+                tagSpan.textContent = d.tag || '';
 
                 box.appendChild(valSpan);
                 box.appendChild(tagSpan);
@@ -1326,27 +1900,86 @@
         });
     }
 
-    window.lanzarDadosRol = function() {
-        const count = Math.min(50, Math.max(1, parseInt(document.getElementById('diceCount').value, 10) || 1));
-        const modifier = Math.min(100, Math.max(-100, parseInt(document.getElementById('diceModifier').value, 10) || 0));
-        const mode = document.getElementById('rollMode').value;
-        const brpRaw = parseInt(document.getElementById('brpTarget').value, 10);
-        const brpTarget = (!isNaN(brpRaw) && brpRaw >= 1 && brpRaw <= 100) ? brpRaw : 0;
+    function recolectarPayloadFormulario() {
+        const sys = document.getElementById('systemSelect').value;
         const label = document.getElementById('rollLabel').value.trim();
 
-        document.getElementById('diceCount').value = count;
-        document.getElementById('diceModifier').value = modifier;
-
-        const resultado = calcularResultadoTirada({
-            sides: dadoSeleccionado,
-            count,
-            modifier,
-            mode,
-            brpTarget,
+        if (sys === 'generic') {
+            return {
+                system: 'generic',
+                sides: dadoGenerico,
+                count: document.getElementById('genCount').value,
+                modifier: document.getElementById('genMod').value,
+                targetValue: document.getElementById('genTarget').value,
+                label
+            };
+        }
+        if (sys === 'd20_asc') {
+            return {
+                system: 'd20_asc',
+                count: document.getElementById('d20AscCount').value,
+                modifier: document.getElementById('d20AscMod').value,
+                advMode: document.getElementById('d20AscAdv').value,
+                targetValue: document.getElementById('d20AscTarget').value,
+                label
+            };
+        }
+        if (sys === 'dragonbane') {
+            return {
+                system: 'dragonbane',
+                advMode: document.getElementById('dbAdv').value,
+                targetValue: document.getElementById('dbTarget').value,
+                label
+            };
+        }
+        if (sys === 'brp') {
+            return {
+                system: 'brp',
+                brpSkill: document.getElementById('brpSkill').value,
+                brpMod: document.getElementById('brpMod').value,
+                advMode: document.getElementById('brpTensAdv').value,
+                label
+            };
+        }
+        if (sys === 'hitos') {
+            return {
+                system: 'hitos',
+                hitosAttr: document.getElementById('hitosAttr').value,
+                hitosSkill: document.getElementById('hitosSkill').value,
+                hitosMod: document.getElementById('hitosMod').value,
+                hitosDiff: document.getElementById('hitosDiff').value,
+                label
+            };
+        }
+        if (sys === 'savage') {
+            return {
+                system: 'savage',
+                savageSides: dadoSavage,
+                swWildDie: document.getElementById('swWildDie').value === 'true',
+                swMod: document.getElementById('swMod').value,
+                swTarget: document.getElementById('swTarget').value,
+                label
+            };
+        }
+        if (sys === 'yze') {
+            return {
+                system: 'yze',
+                yzePool: document.getElementById('yzePool').value,
+                yzeStressLock: document.getElementById('yzeStressLock').value === 'true',
+                label
+            };
+        }
+        return {
+            system: '2d20',
+            m2d20Pool: document.getElementById('m2d20Pool').value,
+            m2d20Target: document.getElementById('m2d20Target').value,
+            m2d20Crit: document.getElementById('m2d20Crit').value,
             label
-        });
+        };
+    }
 
-        renderDadosVisuales(resultado.rolls, resultado.sides, document.getElementById('diceOutput'), false);
+    function publicarTirada(resultado) {
+        renderDadosVisuales(resultado.rolls, resultado.system, document.getElementById('diceOutput'), false);
         document.getElementById('rollSummary').innerHTML = resultado.resumenHTML;
         document.getElementById('rollerResults').style.display = 'block';
 
@@ -1354,56 +1987,67 @@
         const salaRef = ref(db, `salas_rol/${currentRoom}/tiradas`);
 
         const nuevaTiradaRef = push(salaRef, {
+            ...resultado,
             nombre: nombreUsuario,
-            exprTexto: resultado.exprTexto,
-            resumenTexto: resultado.resumenHTML,
-            sides: resultado.sides,
-            count: resultado.count,
-            modifier: resultado.modifier,
-            mode: resultado.mode,
-            brpTarget: resultado.brpTarget,
-            label: resultado.label,
-            rolls: resultado.rolls,
-            total: resultado.total,
-            isReroll: false,
             tiempo: horaActual
         });
 
         update(nuevaTiradaRef, { id: nuevaTiradaRef.key });
+    }
+
+    window.lanzarTiradaSistema = function() {
+        const payload = recolectarPayloadFormulario();
+        const resultado = calcularResultadoSistema(payload);
+        publicarTirada(resultado);
     };
 
-    window.repetirTiradaSala = function(sides, count, modifier, mode, brpTarget, label) {
-        const resultado = calcularResultadoTirada({
-            sides,
-            count,
-            modifier,
-            mode,
-            brpTarget,
-            label
+    window.lanzarDadoRapido = function(caras) {
+        const resultado = calcularResultadoSistema({
+            system: 'generic',
+            sides: caras,
+            count: 1,
+            modifier: 0,
+            targetValue: 0,
+            label: 'Dado rápido'
         });
+        publicarTirada(resultado);
+    };
+
+    window.repetirTiradaSala = function(snapshotKey, forcePush = false) {
+        const cardEl = document.querySelector(`[data-roll-id="${snapshotKey}"]`);
+        if (!cardEl || !cardEl._rollData) return;
+        const prev = cardEl._rollData;
+
+        const resultado = calcularResultadoSistema({
+            ...prev,
+            isPush: forcePush,
+            previousRolls: forcePush ? prev.rolls : null
+        });
+
+        if (forcePush && snapshotKey) {
+            update(ref(db, `salas_rol/${currentRoom}/tiradas/${snapshotKey}`), { canPush: false });
+            const pushBtn = cardEl.querySelector('.push-btn');
+            if (pushBtn) {
+                pushBtn.disabled = true;
+                pushBtn.style.opacity = '0.45';
+            }
+        }
 
         const horaActual = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
         const salaRef = ref(db, `salas_rol/${currentRoom}/tiradas`);
 
         push(salaRef, {
+            ...resultado,
             nombre: nombreUsuario,
-            exprTexto: resultado.exprTexto,
-            resumenTexto: resultado.resumenHTML,
-            sides: resultado.sides,
-            count: resultado.count,
-            modifier: resultado.modifier,
-            mode: resultado.mode,
-            brpTarget: resultado.brpTarget,
-            label: resultado.label,
-            rolls: resultado.rolls,
-            total: resultado.total,
-            isReroll: true,
             tiempo: horaActual
         });
     };
 
     function renderTarjetaChat(data) {
         if (!data) return;
+
+        const systemUsed = data.system || 'generic';
+        const rollId = data.id || `local_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
 
         const miniContainer = document.createElement('div');
         miniContainer.style.display = 'flex';
@@ -1412,21 +2056,25 @@
         miniContainer.style.justifyContent = 'flex-end';
 
         if (Array.isArray(data.rolls)) {
-            renderDadosVisuales(data.rolls, data.sides || 20, miniContainer, true);
+            renderDadosVisuales(data.rolls, systemUsed, miniContainer, true);
         }
 
-        const safeLabel = (data.label || '').replace(/'/g, "\\'");
-        const botonRepetirHTML = `<button class="reroll-btn" onclick="repetirTiradaSala(${data.sides || 20}, ${data.count || 1}, ${data.modifier || 0}, '${data.mode || 'normal'}', ${data.brpTarget || 0}, '${safeLabel}')">↻ Repetir</button>`;
-
-        let cardClass = "chat-card";
-        let subTextoTipo = data.exprTexto || `1d${data.sides || 20}`;
-        if (data.isReroll) {
-            cardClass += " reroll-card";
-            subTextoTipo = `↻ Repetida — ${subTextoTipo}`;
+        let accionesHTML = `<button class="reroll-btn" onclick="repetirTiradaSala('${rollId}', false)">↻ Repetir</button>`;
+        if (systemUsed === 'yze' && data.canPush) {
+            accionesHTML = `
+                <div style="display:flex; flex-direction:column; gap:4px; width:100%;">
+                    <button class="reroll-btn push-btn" onclick="repetirTiradaSala('${rollId}', true)">⚡ Push</button>
+                    <button class="reroll-btn" onclick="repetirTiradaSala('${rollId}', false)">↻ Repetir</button>
+                </div>
+            `;
         }
+
+        const cardClass = data.isPush ? 'chat-card reroll-card' : 'chat-card';
 
         const card = document.createElement('div');
         card.className = cardClass;
+        card.setAttribute('data-roll-id', rollId);
+        card._rollData = data;
         card.innerHTML = `
             <div class="chat-col-user">
                 <div class="chat-user-info">
@@ -1440,11 +2088,11 @@
                 <span class="chat-card-time">${data.tiempo || ''}</span>
             </div>
             <div class="chat-col-details">
-                <span style="font-size: 0.75rem; color: var(--text-secondary);">${subTextoTipo}</span>
-                <div>${data.resumenTexto || ''}</div>
+                <span style="font-size: 0.75rem; color: var(--text-secondary);">${data.exprTexto || ''}</span>
+                <div>${data.resumenHTML || ''}</div>
             </div>
             <div class="chat-col-action">
-                ${botonRepetirHTML}
+                ${accionesHTML}
             </div>
             <div class="chat-col-dice"></div>
         `;
