@@ -901,7 +901,7 @@
         <div class="modal-fields">
             <div class="input-group">
                 <label for="modalUserInput">Nombre de Jugador / Personaje:</label>
-                <input type="text" id="modalUserInput" maxlength="30" placeholder="Ej. Narrador, Angelica, Investigador...">
+                <input type="text" id="modalUserInput" maxlength="30" placeholder="Ej. Máster, Personaje...">
             </div>
             <div class="input-group">
                 <label for="modalRoomInput">Nombre de la Sala:</label>
@@ -1004,7 +1004,7 @@
         <!-- Barra lateral de chat con scroll adaptativo -->
         <div class="chat-sidebar">
             <div class="chat-header">
-                <span id="roomTitle">Sala: general</span>
+                <span id="roomTitle">Sala: viernesrol</span>
 
                 <div class="header-top-row">
                     <div class="config-section">
@@ -1067,4 +1067,392 @@
     const app = initializeApp(firebaseConfig);
     const db = getDatabase(app);
 
-    const DADOS_PERMITIDOS = [4, 6, 8, 10, 12, 20, 1
+    const DADOS_PERMITIDOS = [4, 6, 8, 10, 12, 20, 100];
+    let dadoSeleccionado = 20;
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const salaUrl = urlParams.get('sala') ? urlParams.get('sala').toLowerCase().trim() : '';
+
+    let currentRoom = salaUrl || 'viernesrol';
+    let nombreUsuario = sessionStorage.getItem('viernes_rol_user') || 'usuario_anonimo';
+    let activeRoomRef = null;
+
+    const chatContainer = document.getElementById('chatMessages');
+    const welcomeModal = document.getElementById('welcomeModal');
+    const modalUserInput = document.getElementById('modalUserInput');
+    const modalRoomInput = document.getElementById('modalRoomInput');
+
+    function conectarSala(nombre, sala) {
+        nombreUsuario = nombre.trim() || 'usuario_anonimo';
+        currentRoom = sala.toLowerCase().trim() || 'viernesrol';
+
+        sessionStorage.setItem('viernes_rol_user', nombreUsuario);
+        document.getElementById('nombreInput').value = nombreUsuario;
+        document.getElementById('roomInput').value = currentRoom;
+        document.getElementById('roomTitle').textContent = `Sala: ${currentRoom}`;
+
+        // Actualizar URL sin recargar página
+        const nuevaUrl = `lanzadordados.html?sala=${encodeURIComponent(currentRoom)}`;
+        window.history.replaceState({}, '', nuevaUrl);
+
+        // Desconectar listener anterior si existía
+        if (activeRoomRef) {
+            off(activeRoomRef);
+        }
+        chatContainer.innerHTML = '';
+
+        activeRoomRef = ref(db, `salas_rol/${currentRoom}/tiradas`);
+        onChildAdded(activeRoomRef, (snapshot) => {
+            renderTarjetaChat(snapshot.val());
+        });
+    }
+
+    // Inicializar valores del popup
+    if (sessionStorage.getItem('viernes_rol_user')) {
+        modalUserInput.value = sessionStorage.getItem('viernes_rol_user');
+    }
+    modalRoomInput.value = salaUrl || 'viernesrol';
+
+    window.confirmarEntradaModal = function() {
+        const userVal = modalUserInput.value.trim() || 'usuario_anonimo';
+        const roomVal = modalRoomInput.value.toLowerCase().trim() || 'viernesrol';
+        welcomeModal.classList.add('hidden');
+        conectarSala(userVal, roomVal);
+    };
+
+    window.entrarComoInvitado = function() {
+        const roomVal = salaUrl || 'viernesrol';
+        welcomeModal.classList.add('hidden');
+        conectarSala('usuario_anonimo', roomVal);
+    };
+
+    // Permitir pulsar Enter dentro del popup
+    [modalUserInput, modalRoomInput].forEach(input => {
+        input.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                confirmarEntradaModal();
+            }
+        });
+    });
+
+    window.guardarNombre = function() {
+        const nuevoNombre = document.getElementById('nombreInput').value.trim();
+        if (nuevoNombre) {
+            nombreUsuario = nuevoNombre;
+            sessionStorage.setItem('viernes_rol_user', nombreUsuario);
+            alert("¡Nombre actualizado correctamente!");
+        }
+    };
+
+    window.cambiarSala = function() {
+        const nuevaSala = document.getElementById('roomInput').value.toLowerCase().trim();
+        if (nuevaSala) {
+            conectarSala(nombreUsuario, nuevaSala);
+        }
+    };
+
+    window.limpiarSala = function() {
+        if (confirm(`¿Estás seguro de que deseas limpiar todas las tiradas de la sala "${currentRoom}" para todos los jugadores?`)) {
+            const salaRef = ref(db, `salas_rol/${currentRoom}/tiradas`);
+            remove(salaRef).then(() => {
+                chatContainer.innerHTML = '';
+            }).catch((error) => {
+                alert("Error al limpiar la sala: " + error.message);
+            });
+        }
+    };
+
+    function initTheme() {
+        const savedTheme = localStorage.getItem('viernes-rol-theme');
+        const themeBtn = document.getElementById('themeToggleBtn');
+        if (savedTheme === 'light') {
+            document.body.classList.add('light-mode');
+            if (themeBtn) themeBtn.textContent = '☀️';
+        } else {
+            document.body.classList.remove('light-mode');
+            if (themeBtn) themeBtn.textContent = '🌙';
+        }
+    }
+
+    window.toggleTheme = function() {
+        const body = document.body;
+        const themeBtn = document.getElementById('themeToggleBtn');
+        body.classList.toggle('light-mode');
+
+        if (body.classList.contains('light-mode')) {
+            themeBtn.textContent = '☀️';
+            localStorage.setItem('viernes-rol-theme', 'light');
+        } else {
+            themeBtn.textContent = '🌙';
+            localStorage.setItem('viernes-rol-theme', 'dark');
+        }
+    };
+
+    window.addEventListener('DOMContentLoaded', () => {
+        initTheme();
+        modalUserInput.focus();
+        window.addEventListener('scroll', () => {
+            const btn = document.getElementById('scrollTopBtn');
+            if (window.scrollY > 200) {
+                btn.style.display = 'flex';
+            } else {
+                btn.style.display = 'none';
+            }
+        });
+    });
+
+    window.scrollToTop = function() {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    window.seleccionarDado = function(caras) {
+        if (!DADOS_PERMITIDOS.includes(caras)) return;
+        dadoSeleccionado = caras;
+        document.querySelectorAll('.dice-type-btn').forEach(btn => {
+            btn.classList.toggle('active', parseInt(btn.dataset.sides, 10) === caras);
+        });
+    };
+
+    window.aplicarPreset = function(caras, cantidad, mod, mode, brp) {
+        seleccionarDado(caras);
+        document.getElementById('diceCount').value = cantidad;
+        document.getElementById('diceModifier').value = mod;
+        document.getElementById('rollMode').value = mode;
+        document.getElementById('brpTarget').value = brp;
+    };
+
+    function tirarDadoUnico(caras) {
+        const array = new Uint32Array(1);
+        const maxUnbiased = Math.floor(0x100000000 / caras) * caras;
+        let valor;
+        do {
+            crypto.getRandomValues(array);
+            valor = array[0];
+        } while (valor >= maxUnbiased);
+        return (valor % caras) + 1;
+    }
+
+    function calcularResultadoTirada(config) {
+        const { sides, count, modifier, mode, brpTarget, label } = config;
+        let rolls = [];
+
+        if ((mode === 'advantage' || mode === 'disadvantage') && count === 1) {
+            const r1 = tirarDadoUnico(sides);
+            const r2 = tirarDadoUnico(sides);
+            const chosenIndex = mode === 'advantage' ? (r1 >= r2 ? 0 : 1) : (r1 <= r2 ? 0 : 1);
+
+            rolls = [
+                { val: r1, dropped: chosenIndex !== 0 },
+                { val: r2, dropped: chosenIndex !== 1 }
+            ];
+        } else {
+            for (let i = 0; i < count; i++) {
+                rolls.push({ val: tirarDadoUnico(sides), dropped: false });
+            }
+        }
+
+        const activeRolls = rolls.filter(r => !r.dropped).map(r => r.val);
+        const sumActive = activeRolls.reduce((acc, n) => acc + n, 0);
+        const total = sumActive + modifier;
+
+        const modTexto = modifier > 0 ? `+${modifier}` : (modifier < 0 ? `${modifier}` : '');
+        const modeTag = (mode === 'advantage' && count === 1) ? ' [Ventaja]' :
+                        (mode === 'disadvantage' && count === 1) ? ' [Desventaja]' : '';
+        const exprTexto = `${count}d${sides}${modTexto}${modeTag}${label ? ` — ${label}` : ''}`;
+
+        let resumenHTML = `<strong>Total: ${total}</strong> <span style="color: var(--text-secondary);">(${activeRolls.join(' + ')}${modTexto})</span>`;
+
+        if (sides === 100 && brpTarget && brpTarget > 0) {
+            const roll100 = activeRolls[0];
+            if (roll100 <= brpTarget) {
+                resumenHTML += `<br><span style="color: var(--accent); font-weight: bold;">✔ Éxito BRP (${roll100} ≤ ${brpTarget}%)</span>`;
+            } else {
+                resumenHTML += `<br><span style="color: #c96a65; font-weight: bold;">✘ Fallo BRP (${roll100} &gt; ${brpTarget}%)</span>`;
+            }
+            if (roll100 === 1) {
+                resumenHTML += ` <strong style="color: var(--accent);">★ Crítico (01)</strong>`;
+            } else if (roll100 === 100) {
+                resumenHTML += ` <strong style="color: #c96a65;">✖ Pifia (100)</strong>`;
+            }
+        }
+
+        return {
+            sides,
+            count,
+            modifier,
+            mode,
+            brpTarget: brpTarget || 0,
+            label: label || '',
+            exprTexto,
+            rolls,
+            total,
+            resumenHTML
+        };
+    }
+
+    function renderDadosVisuales(rolls, sides, containerEl, mini = false) {
+        containerEl.innerHTML = '';
+        rolls.forEach(d => {
+            const box = document.createElement('div');
+            box.className = mini ? 'chat-mini-die' : 'die-box';
+
+            if (d.dropped) {
+                box.classList.add('bg-dropped-dice');
+            } else if (d.val === sides) {
+                box.classList.add('bg-max-dice');
+            } else if (d.val === 1) {
+                box.classList.add('bg-min-dice');
+            } else {
+                box.classList.add('bg-normal-dice');
+            }
+
+            if (mini) {
+                box.textContent = d.val;
+                box.title = `d${sides}: ${d.val}${d.dropped ? ' (descartado)' : ''}`;
+            } else {
+                const valSpan = document.createElement('span');
+                valSpan.className = 'die-val';
+                valSpan.textContent = d.val;
+
+                const tagSpan = document.createElement('span');
+                tagSpan.className = 'die-tag';
+                tagSpan.textContent = d.dropped ? 'desc' : `d${sides}`;
+
+                box.appendChild(valSpan);
+                box.appendChild(tagSpan);
+            }
+
+            containerEl.appendChild(box);
+        });
+    }
+
+    window.lanzarDadosRol = function() {
+        const count = Math.min(50, Math.max(1, parseInt(document.getElementById('diceCount').value, 10) || 1));
+        const modifier = Math.min(100, Math.max(-100, parseInt(document.getElementById('diceModifier').value, 10) || 0));
+        const mode = document.getElementById('rollMode').value;
+        const brpRaw = parseInt(document.getElementById('brpTarget').value, 10);
+        const brpTarget = (!isNaN(brpRaw) && brpRaw >= 1 && brpRaw <= 100) ? brpRaw : 0;
+        const label = document.getElementById('rollLabel').value.trim();
+
+        document.getElementById('diceCount').value = count;
+        document.getElementById('diceModifier').value = modifier;
+
+        const resultado = calcularResultadoTirada({
+            sides: dadoSeleccionado,
+            count,
+            modifier,
+            mode,
+            brpTarget,
+            label
+        });
+
+        renderDadosVisuales(resultado.rolls, resultado.sides, document.getElementById('diceOutput'), false);
+        document.getElementById('rollSummary').innerHTML = resultado.resumenHTML;
+        document.getElementById('rollerResults').style.display = 'block';
+
+        const horaActual = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+        const salaRef = ref(db, `salas_rol/${currentRoom}/tiradas`);
+
+        const nuevaTiradaRef = push(salaRef, {
+            nombre: nombreUsuario,
+            exprTexto: resultado.exprTexto,
+            resumenTexto: resultado.resumenHTML,
+            sides: resultado.sides,
+            count: resultado.count,
+            modifier: resultado.modifier,
+            mode: resultado.mode,
+            brpTarget: resultado.brpTarget,
+            label: resultado.label,
+            rolls: resultado.rolls,
+            total: resultado.total,
+            isReroll: false,
+            tiempo: horaActual
+        });
+
+        update(nuevaTiradaRef, { id: nuevaTiradaRef.key });
+    };
+
+    window.repetirTiradaSala = function(sides, count, modifier, mode, brpTarget, label) {
+        const resultado = calcularResultadoTirada({
+            sides,
+            count,
+            modifier,
+            mode,
+            brpTarget,
+            label
+        });
+
+        const horaActual = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+        const salaRef = ref(db, `salas_rol/${currentRoom}/tiradas`);
+
+        push(salaRef, {
+            nombre: nombreUsuario,
+            exprTexto: resultado.exprTexto,
+            resumenTexto: resultado.resumenHTML,
+            sides: resultado.sides,
+            count: resultado.count,
+            modifier: resultado.modifier,
+            mode: resultado.mode,
+            brpTarget: resultado.brpTarget,
+            label: resultado.label,
+            rolls: resultado.rolls,
+            total: resultado.total,
+            isReroll: true,
+            tiempo: horaActual
+        });
+    };
+
+    function renderTarjetaChat(data) {
+        if (!data) return;
+
+        const miniContainer = document.createElement('div');
+        miniContainer.style.display = 'flex';
+        miniContainer.style.flexWrap = 'wrap';
+        miniContainer.style.gap = '4px';
+        miniContainer.style.justifyContent = 'flex-end';
+
+        if (Array.isArray(data.rolls)) {
+            renderDadosVisuales(data.rolls, data.sides || 20, miniContainer, true);
+        }
+
+        const safeLabel = (data.label || '').replace(/'/g, "\\'");
+        const botonRepetirHTML = `<button class="reroll-btn" onclick="repetirTiradaSala(${data.sides || 20}, ${data.count || 1}, ${data.modifier || 0}, '${data.mode || 'normal'}', ${data.brpTarget || 0}, '${safeLabel}')">↻ Repetir</button>`;
+
+        let cardClass = "chat-card";
+        let subTextoTipo = data.exprTexto || `1d${data.sides || 20}`;
+        if (data.isReroll) {
+            cardClass += " reroll-card";
+            subTextoTipo = `↻ Repetida — ${subTextoTipo}`;
+        }
+
+        const card = document.createElement('div');
+        card.className = cardClass;
+        card.innerHTML = `
+            <div class="chat-col-user">
+                <div class="chat-user-info">
+                    <span class="chat-user-badge" aria-hidden="true">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2"></polygon>
+                        </svg>
+                    </span>
+                    <span>${data.nombre || 'usuario_anonimo'}</span>
+                </div>
+                <span class="chat-card-time">${data.tiempo || ''}</span>
+            </div>
+            <div class="chat-col-details">
+                <span style="font-size: 0.75rem; color: var(--text-secondary);">${subTextoTipo}</span>
+                <div>${data.resumenTexto || ''}</div>
+            </div>
+            <div class="chat-col-action">
+                ${botonRepetirHTML}
+            </div>
+            <div class="chat-col-dice"></div>
+        `;
+
+        card.querySelector('.chat-col-dice').appendChild(miniContainer);
+        chatContainer.insertBefore(card, chatContainer.firstChild);
+    }
+</script>
+
+</body>
+</html>
