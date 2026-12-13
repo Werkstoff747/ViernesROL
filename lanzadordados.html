@@ -1080,6 +1080,23 @@
 
                     <!-- 4. BRP -->
                     <div id="block-brp" class="system-block hidden-block">
+                        <div class="input-group" style="margin-bottom: 10px;">
+                            <label>Regla de Crítico / Pifia:</label>
+                            <div class="brp-mode-checks" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;">
+                                <label class="dice-type-btn active" style="cursor: pointer; font-size: 0.78rem;">
+                                    <input type="radio" name="brpSubSystem" value="standard" checked onchange="actualizarRadioBRP(this)" style="display:none;">
+                                    Estándar
+                                </label>
+                                <label class="dice-type-btn" style="cursor: pointer; font-size: 0.78rem;">
+                                    <input type="radio" name="brpSubSystem" value="coc" onchange="actualizarRadioBRP(this)" style="display:none;">
+                                    CoC
+                                </label>
+                                <label class="dice-type-btn" style="cursor: pointer; font-size: 0.78rem;">
+                                    <input type="radio" name="brpSubSystem" value="dg" onchange="actualizarRadioBRP(this)" style="display:none;">
+                                    DG
+                                </label>
+                            </div>
+                        </div>
                         <div class="inputs-row-2" style="margin-bottom: 10px;">
                             <div class="input-group">
                                 <label for="brpSkill">% Habilidad Base:</label>
@@ -1463,7 +1480,14 @@
     };
 
     window.setBrpMod = function(val) {
-        document.getElementById('brpMod').value = val;
+            document.getElementById('brpMod').value = val;
+        };
+
+    window.actualizarRadioBRP = function(radioEl) {
+        document.querySelectorAll('.brp-mode-checks label').forEach(lbl => lbl.classList.remove('active'));
+        if (radioEl && radioEl.parentElement) {
+            radioEl.parentElement.classList.add('active');
+        }
     };
 
     const SYSTEM_DESCRIPTIONS = {
@@ -1651,6 +1675,7 @@
             const modPct = parseInt(payload.brpMod, 10) || 0;
             const effectiveSkill = Math.max(1, baseSkill + modPct);
             const advMode = payload.advMode || 'none';
+            const subSystem = payload.brpSubSystem || 'standard';
             const units = tirarUnidad();
 
             let tensRolls = [];
@@ -1669,21 +1694,57 @@
 
             const chosenTens = tensRolls.find(t => t.state !== 'dropped').numVal;
             const finalRoll = construirPorcentajeBRP(chosenTens, units);
+            const displayRoll = finalRoll === 100 ? '100' : String(finalRoll).padStart(2, '0');
+
+            const isDouble = (finalRoll >= 11 && finalRoll <= 99 && finalRoll % 11 === 0);
+            let critFumbleTag = '';
+            let subTag = '';
+
+            if (subSystem === 'coc') {
+                subTag = ' [CoC]';
+                const fumbleThreshold = effectiveSkill < 50 ? 96 : 100;
+                if (finalRoll === 1) {
+                    critFumbleTag = ` <strong style="color: var(--accent);">★ Crítico (01)</strong>`;
+                } else if (finalRoll >= fumbleThreshold) {
+                    critFumbleTag = ` <strong style="color: #c96a65;">✖ Pifia (${displayRoll})</strong>`;
+                }
+            } else if (subSystem === 'dg') {
+                subTag = ' [DG]';
+                if (finalRoll === 1 || (isDouble && finalRoll <= effectiveSkill)) {
+                    critFumbleTag = ` <strong style="color: var(--accent);">★ Crítico DG (${displayRoll})</strong>`;
+                } else if (finalRoll === 100 || (isDouble && finalRoll > effectiveSkill)) {
+                    critFumbleTag = ` <strong style="color: #c96a65;">✖ Pifia DG (${displayRoll})</strong>`;
+                }
+            } else {
+                if (finalRoll === 1) {
+                    critFumbleTag = ` <strong style="color: var(--accent);">★ Crítico (01)</strong>`;
+                } else if (finalRoll === 100) {
+                    critFumbleTag = ` <strong style="color: #c96a65;">✖ Pifia (100)</strong>`;
+                }
+            }
+
+            const isCritState = (subSystem === 'dg')
+                ? (finalRoll === 1 || (isDouble && finalRoll <= effectiveSkill))
+                : (finalRoll === 1);
+            const isFumbleState = (subSystem === 'dg')
+                ? (finalRoll === 100 || (isDouble && finalRoll > effectiveSkill))
+                : (subSystem === 'coc' ? (finalRoll >= (effectiveSkill < 50 ? 96 : 100)) : (finalRoll === 100));
+
             const rolls = [
                 ...tensRolls,
-                { val: units, tag: 'und', state: finalRoll === 1 ? 'max' : (finalRoll === 100 ? 'min' : 'normal') }
+                {
+                    val: units,
+                    tag: 'und',
+                    state: isCritState ? 'max' : (isFumbleState ? 'min' : 'normal')
+                }
             ];
 
             const modStr = modPct > 0 ? ` +${modPct}%` : (modPct < 0 ? ` ${modPct}%` : '');
             const modeStr = advMode === 'advantage' ? ' [Bono]' :
                             advMode === 'disadvantage' ? ' [Penalización]' : '';
-            const exprTexto = `BRP 1d100 vs ${effectiveSkill}%${modStr ? ` (base ${baseSkill}%${modStr})` : ''}${modeStr}${etiquetaSuffix}`;
+            const exprTexto = `BRP 1d100 vs ${effectiveSkill}%${modStr ? ` (base ${baseSkill}%${modStr})` : ''}${modeStr}${subTag}${etiquetaSuffix}`;
 
-            const displayRoll = finalRoll === 100 ? '100' : String(finalRoll).padStart(2, '0');
-            let resumenHTML = `<strong>Tirada BRP: ${displayRoll}%</strong> <span style="color: var(--text-secondary);">(objetivo efectivo: ${effectiveSkill}%)</span>`;
-
-            if (finalRoll === 1) resumenHTML += ` <strong style="color: var(--accent);">★ Crítico (01)</strong>`;
-            else if (finalRoll === 100) resumenHTML += ` <strong style="color: #c96a65;">✖ Pifia (100)</strong>`;
+            let resumenHTML = `<strong>Tirada BRP: ${displayRoll}%</strong> <span style="color: var(--text-secondary);">(objetivo efectivo: ${effectiveSkill}%)</span>${critFumbleTag}`;
 
             const hard = Math.floor(effectiveSkill / 2);
             const extreme = Math.floor(effectiveSkill / 5);
@@ -1697,7 +1758,7 @@
                 resumenHTML += `<br><span style="color: #c96a65; font-weight: bold;">✘ Fallo (&gt; ${effectiveSkill}%)</span>`;
             }
 
-            return { system, sides: 100, brpSkill: baseSkill, brpMod: modPct, advMode, label, exprTexto, rolls, resumenHTML, canPush: false };
+            return { system, sides: 100, brpSkill: baseSkill, brpMod: modPct, brpSubSystem: subSystem, advMode, label, exprTexto, rolls, resumenHTML, canPush: false };
         }
 
         // 5. HITOS (3d10 -> DEL MEDIO)
